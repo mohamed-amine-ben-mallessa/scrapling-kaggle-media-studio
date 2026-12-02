@@ -1,0 +1,177 @@
+{
+  "total_episodes": 1013,
+  "total_sakuga_sequences": 1428,
+  "series_breakdown": {
+    "naruto": {
+      "count": 220,
+      "canon_count": 130,
+      "filler_count": 90,
+      "top_5": [
+        {
+          "episode": 133,
+          "title_en": "A Plea From a Friend",
+          "imdb_rating": 9.5,
+          "imdb_votes": 4299,
+          "mal_score_5": 4.71,
+          "sakuga_clips": 18,
+          "shinobi_master_score": 88.14,
+          "tier": "S+ (Chef-d'oeuvre Légendaire)"
+        },
+        {
+          "episode": 48,
+          "title_en": "Gaara vs. Rock Lee: The Power of Youth Explodes!",
+          "imdb_rating": 9.3,
+          "imdb_votes": 4702,
+          "mal_score_5": 4.76,
+          "sakuga_clips": 5,
+          "shinobi_master_score": 85.83,
+          "tier": "S+ (Chef-d'oeuvre Légendaire)"
+        },
+        {
+          "episode": 19,
+          "title_en": "The Demon in the Snow",
+          "imdb_rating": 9.2,
+          "imdb_votes": 4077,
+          "mal_score_5": 4.66,
+          "sakuga_clips": 5,
+          "shinobi_master_score": 81.45,
+          "tier": "S (Incontournable)"
+        },
+        {
+          "episode": 124,
+          "title_en": "The Beast Within",
+          "imdb_rating": 8.9,
+          "imdb_votes": 2108,
+          "mal_score_5": 4.67,
+          "sakuga_clips": 4,
+          "shinobi_master_score": 78.63,
+          "tier": "S (Incontournable)"
+        },
+        {
+          "episode": 134,
+          "title_en": "The End of Tears",
+          "imdb_rating": 9.2,
+          "imdb_votes": 2763,
+          "mal_score_5": 4.61,
+          "sakuga_clips": 2,
+          "shinobi_master_score": 78.18,
+          "tier": "S (Incontournable)"
+        }
+      ]
+    },
+    "naruto_shippuden": {
+      "count": 500,
+      "canon_count": 294,
+      "filler_count": 206,
+      "top_5": [
+        {
+          "episode": 322,
+          "title_en": "Madara Uchiha",
+          "imdb_rating": 9.7,
+          "imdb_votes": 6687,
+          "mal_score_5": 4.81,
+          "sakuga_clips": 18,
+          "shinobi_master_score": 90.47,
+          "tier": "S+ (Chef-d'oeuvre Légendaire)"
+        },
+        {
+          "episode": 477,
+          "title_en": "Naruto and Sasuke",
+          "imdb_rating": 9.6,
+          "imdb_votes": 8446,
+          "mal_score_5": 4.78,
+          "sakuga_clips": 14,
+          "shinobi_master_score": 90.45,
+          "tier": "S+ (Chef-d'oeuvre Légendaire)"
+        },
+        {
+          "episode": 375,
+          "title_en": "Kakashi vs. Obito",
+          "imdb_rating": 9.6,
+          "imdb_votes": 5887,
+          "mal_score_5": 4.81,
+          "sakuga_clips": 12,
+          "shinobi_master_score": 90.28,
+          "tier": "S+ (Chef-d'oeuvre Légendaire)"
+        },
+        {
+          "episode": 248,
+          "title_en": "The Fourth Hokage's Death Match!",
+          "imdb_rating": 9.7,
+          "imdb_votes": 5795,
+          "mal_score_5": 4.82,
+          "sakuga_clips": 10,
+          "shinobi_master_score": 90.15,
+          "tier": "S+ (Chef-d'oeuvre Légendaire)"
+        },
+        {
+          "episode": 138,
+          "title_en": "The End",
+          "imdb_rating": 9.7,
+          "imdb_votes": 6834,
+          "mal_score_5": 4.76,
+          "sakuga_clips": 10,
+          "shinobi_master_score": 90.0,
+          "tier": "S+ (Chef-d'oeuvre Légendaire)"
+        }
+      ]
+    },
+    "boruto": {
+      "count": 293,
+      "canon_count": 164,
+      "filler_count": 129,
+      "top_5": [
+        {
+          "episode": 65,
+          "title_en": "Father and Child",
+          "imdb_rating": 9.6,
+          "imdb_votes": 6868,
+          "mal_score_5": 4.8,
+          "sakuga_clips": 21,
+          "shinobi_master_score": 90.36,
+          "tier": "S+ (Chef-d'oeuvre Légendaire)"
+        },
+        {
+          "episode": 217,
+          "title_en": "Decision",
+          "imdb_rating": 9.5,
+          "imdb_votes": 10084,
+          "mal_score_5": 4.73,
+          "sakuga_clips": 13,
+          "shinobi_master_score": 89.31,
+          "tier": "S+ (Chef-d'oeuvre Légendaire)"
+        },
+        {
+          "episode": 204,
+          "title_en": "He's Bad News",
+          "imdb_rating": 9.5,
+          "imdb_votes": 5928,
+          "mal_score_5": 4.63,
+          "sakuga_clips": 14,
+          "shinobi_master_score": 87.88,
+          "tier": "S+ (Chef-d'oeuvre Légendaire)"
+        },
+        {
+          "episode": 189,
+          "title_en": "Resonance",
+          "imdb_rating": 9.4,
+          "imdb_votes": 4603,
+          "mal_score_5": 4.68,
+          "sakuga_clips": 16,
+          "shinobi_master_score": 86.61,
+          "tier": "S+ (Chef-d'oeuvre Légendaire)"
+        },
+        {
+          "episode": 216,
+          "title_en": "Sacrifice",
+          "imdb_rating": 9.4,
+          "imdb_votes": 5336,
+          "mal_score_5": 4.6,
+          "sakuga_clips": 5,
+          "shinobi_master_score": 85.47,
+          "tier": "S+ (Chef-d'oeuvre Légendaire)"
+        }
+      ]
+    }
+  }
+}

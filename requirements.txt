@@ -1,0 +1,8 @@
+scrapling[all]>=0.2.99
+kaggle>=1.6.17
+opencv-python-headless<5
+pillow>=10.3.0
+matplotlib>=3.8.0
+numpy>=1.26.0
+arabic-reshaper>=3.0.0
+python-bidi>=0.4.2

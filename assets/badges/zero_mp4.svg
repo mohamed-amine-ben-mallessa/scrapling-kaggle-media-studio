@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="24" viewBox="0 0 260 24" role="img" aria-label="Footprint Local: 0 MP4 · 100% Cloud">
+  <rect width="260" height="24" rx="6" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+  <path d="M 120 0 H 254 A 6 6 0 0 1 260 6 V 18 A 6 6 0 0 1 254 24 H 120 Z" fill="#EA580C"/>
+  <text x="60.0" y="15.5" text-anchor="middle" fill="#CBD5E1" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11" font-weight="600">Footprint Local</text>
+  <text x="190.0" y="15.5" text-anchor="middle" fill="#FFFFFF" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11" font-weight="800">0 MP4 · 100% Cloud</text>
+</svg>

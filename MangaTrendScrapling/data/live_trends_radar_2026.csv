@@ -1,0 +1,61 @@
+rank,kind,mal_id,anilist_id,title,title_romaji,trending_velocity,popularity,average_score,status,season_year
+1,ANIME_TRENDING_NOW,61967,195604,Black Clover Season 2,Black Clover 2nd Season,344,115032,88,RELEASING,2026
+2,ANIME_TRENDING_NOW,64459,213457,Fool Night,Fool Night,250,33577,74,FINISHED,2026
+3,ANIME_TRENDING_NOW,62922,202250,"Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!",Kashita Maryoku wa [Revo Barai] de Kyousei Choushuu,248,29306,62,RELEASING,2026
+4,ANIME_TRENDING_NOW,61987,195516,The Apothecary Diaries Season 3,Kusuriya no Hitorigoto 3rd Season,230,118203,85,RELEASING,2026
+5,ANIME_TRENDING_NOW,56733,169581,Magical Explorer,"Magical★Explorer: Eroge no Yuujin Chara ni Tensei Shitakedo, Game Chishiki Tsukatte Jiyuu ni Ikiru",176,28795,68,RELEASING,2026
+6,ANIME_TRENDING_NOW,21,21,ONE PIECE,ONE PIECE,162,773789,87,RELEASING,1999
+7,ANIME_TRENDING_NOW,63140,204389,A Wild Last Boss Appeared! Season 2,Yasei no Last Boss ga Arawareta! 2nd Season,161,26580,74,RELEASING,2026
+8,ANIME_TRENDING_NOW,59787,180894,Romelia War Chronicle,Romelia Senki: Maou wo Taoshita nochi mo Jinrui Yabasou dakara Guntai Soshiki Shita,157,21075,73,RELEASING,2026
+9,ANIME_TRENDING_NOW,61469,210482,STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE,JoJo no Kimyou na Bouken: Steel Ball Run - 2nd & 3rd STAGE,137,54603,86,RELEASING,2026
+10,ANIME_TRENDING_NOW,61153,187402,A Tale of the Secret Saint,"Tensei shita Dai Seijo wa, Seijo de Aru Koto wo Hita Kakusu",126,21513,70,RELEASING,2026
+11,ANIME_TRENDING_NOW,64340,212888,Overgeared,Tempal: Item no Chikara,121,74483,78,RELEASING,2026
+12,ANIME_TRENDING_NOW,63293,205909,Firefly Wedding,Hotaru no Yomeiri,113,60969,76,RELEASING,2026
+13,ANIME_TRENDING_NOW,63801,209872,Ranma1/2 (2024) Season 3,Ranma 1/2 (2024) 3rd Season,110,19433,79,RELEASING,2026
+14,ANIME_TRENDING_NOW,59741,180136,The Exiled Heavy Knight Knows How to Game the System,Tsuihou Sareta Tensei Juukishi wa Game Chishiki de Musou Suru,99,79768,67,RELEASING,2026
+15,ANIME_TRENDING_NOW,34572,97940,Black Clover,Black Clover,97,609116,79,FINISHED,2017
+16,ANIME_TRENDING_NOW,64534,213805,The Ramparts of Ice Season 2,Koori no Jouheki 2nd Season,87,43225,82,RELEASING,2026
+17,ANIME_TRENDING_NOW,59088,178083,Tokyo Revengers: War of the Three Titans Arc,Tokyo Revengers: Santen Sensou-hen,85,41752,77,RELEASING,2026
+18,ANIME_TRENDING_NOW,63431,207329,The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life,"Tsuihou Sareta Cheat Fuyo Majutsushi wa Kimama na Second Life wo Ouka Suru.: Ore wa Buki dake ja Naku, Arayuru Mono ni ""Kyouka Point"" wo Fuyo Dekiru shi, Ore no Ishi de Itsudemo Kouka wo Kaijo Dekiru kedo, Nokotta Hitotachi Daijoubu?",66,56816,74,RELEASING,2026
+19,ANIME_TRENDING_NOW,61999,195571,The Vermilion Mask,Shuiro no Kamen,65,19459,67,RELEASING,2026
+20,ANIME_TRENDING_NOW,269,269,Bleach,BLEACH,64,540522,79,FINISHED,2004
+1,MANGA_TRENDING_NOW,170974,178379,Blink Master of the Magic Academy,Mabeop Hakgyo Apjeommyeol Cheonjae-ga Doeeotda,85,23293,76,RELEASING,
+2,MANGA_TRENDING_NOW,,116353,The Devil Butler,Mo Huang Da Guanjia,80,28671,82,RELEASING,
+3,MANGA_TRENDING_NOW,146949,149332,The Swordmaster's Son,Geomsulmyeongga Mangnaeadeul,72,45881,79,RELEASING,
+4,MANGA_TRENDING_NOW,13,30013,One Piece,ONE PIECE,66,238018,91,RELEASING,
+5,MANGA_TRENDING_NOW,194701,213942,Dungeon-eul Geurineun Hwaga,Dungeon-eul Geurineun Hwaga,60,7157,83,RELEASING,
+6,MANGA_TRENDING_NOW,147727,117460,Overgeared,Temppal,53,41785,77,RELEASING,
+7,MANGA_TRENDING_NOW,149438,151512,My Blasted Reincarnated Life,Bireomeogeul Hwansaeng,47,37596,78,FINISHED,
+8,MANGA_TRENDING_NOW,190681,206766,There's No Such Thing as a Bad Lady,Sesange Nappeun Yeongaeneun Eopda,47,7828,72,RELEASING,
+9,MANGA_TRENDING_NOW,196482,216758,Space Marine-ege Sangtaechangi Saenggim,Space Marine-ege Sangtaechangi Saenggim,47,1555,71,RELEASING,
+10,MANGA_TRENDING_NOW,132214,119257,Omniscient Reader,Jeonjijeok Dokja Sijeom,45,136132,86,RELEASING,
+11,MANGA_TRENDING_NOW,158560,166658,The Top Dungeon Farmer,Na Honja Tabeseo Nongsa,36,14981,79,RELEASING,
+12,MANGA_TRENDING_NOW,147392,137280,I’m the Max-Level Newbie,Na Honja Mallep Newbie,35,52563,77,RELEASING,
+13,MANGA_TRENDING_NOW,,211415,The Martial Genius Who Remembers Everything,Modeungeol Gieokaneun Cheonjaemusa,35,3504,71,RELEASING,
+14,MANGA_TRENDING_NOW,166865,172619,The Extra’s Academy Survival Guide,Academy-eseo Saranamgi,33,33907,82,RELEASING,
+15,MANGA_TRENDING_NOW,,203593,Streaming My Second Life,Tensei Streamer,33,5682,74,RELEASING,
+16,MANGA_TRENDING_NOW,146909,128067,SSS-Class Revival Hunter,SSS-geup Jugeoya Saneun Hunter,30,71477,83,RELEASING,
+17,MANGA_TRENDING_NOW,146827,135325,The Lazy Lord Masters the Sword,"Natae Gongja, Nolyeog Cheonjae Doeda",30,36099,78,RELEASING,
+18,MANGA_TRENDING_NOW,,154258,"Lucky Me: I Secretly Cultivated for 1,000 Years","Dingji Qiyun, Qiaoqiao Xiulian Qian Nian",30,11575,79,RELEASING,
+19,MANGA_TRENDING_NOW,192574,210397,Neoman Boindan Mariya,Neoman Boindan Mariya,29,6562,74,RELEASING,
+20,MANGA_TRENDING_NOW,157591,164222,Chronicles of the Demon Faction,Madojeonsaenggi,28,15341,77,RELEASING,
+1,ANIME_ALLTIME_POPULAR,16498,16498,Attack on Titan,Shingeki no Kyojin,34,1083973,85,FINISHED,2013
+2,ANIME_ALLTIME_POPULAR,38000,101922,Demon Slayer: Kimetsu no Yaiba,Kimetsu no Yaiba,13,1019157,82,FINISHED,2019
+3,ANIME_ALLTIME_POPULAR,40748,113415,JUJUTSU KAISEN,Jujutsu Kaisen,29,1001550,84,FINISHED,2020
+4,ANIME_ALLTIME_POPULAR,1535,1535,Death Note,DEATH NOTE,26,987694,84,FINISHED,2006
+5,ANIME_ALLTIME_POPULAR,31964,21459,My Hero Academia,Boku no Hero Academia,12,894151,76,FINISHED,2016
+6,ANIME_ALLTIME_POPULAR,11061,11061,Hunter x Hunter (2011),HUNTER×HUNTER (2011),40,861576,89,FINISHED,2011
+7,ANIME_ALLTIME_POPULAR,30276,21087,One-Punch Man,One Punch Man,8,783368,82,FINISHED,2015
+8,ANIME_ALLTIME_POPULAR,21,21,ONE PIECE,ONE PIECE,162,773789,87,RELEASING,1999
+9,ANIME_ALLTIME_POPULAR,22319,20605,Tokyo Ghoul,Tokyo Ghoul,14,758097,76,FINISHED,2014
+10,ANIME_ALLTIME_POPULAR,25777,20958,Attack on Titan Season 2,Shingeki no Kyojin Season 2,14,752083,85,FINISHED,2017
+1,MANGA_ALLTIME_POPULAR,116778,105778,Chainsaw Man,Chainsaw Man,13,338538,84,FINISHED,
+2,MANGA_ALLTIME_POPULAR,121496,105398,Solo Leveling,Na Honjaman Level Up,10,290047,84,FINISHED,
+3,MANGA_ALLTIME_POPULAR,113138,101517,Jujutsu Kaisen,Jujutsu Kaisen,9,257900,80,FINISHED,
+4,MANGA_ALLTIME_POPULAR,2,30002,Berserk,Berserk,14,250057,92,RELEASING,
+5,MANGA_ALLTIME_POPULAR,13,30013,One Piece,ONE PIECE,66,238018,91,RELEASING,
+6,MANGA_ALLTIME_POPULAR,23390,53390,Attack on Titan,Shingeki no Kyojin,1,229436,84,FINISHED,
+7,MANGA_ALLTIME_POPULAR,96792,87216,Demon Slayer: Kimetsu no Yaiba,Kimetsu no Yaiba,2,213232,79,FINISHED,
+8,MANGA_ALLTIME_POPULAR,33327,63327,Tokyo Ghoul,Tokyo Ghoul,5,200887,85,FINISHED,
+9,MANGA_ALLTIME_POPULAR,4632,34632,Goodnight Punpun,Oyasumi Punpun,3,189749,88,FINISHED,
+10,MANGA_ALLTIME_POPULAR,75989,85486,My Hero Academia,Boku no Hero Academia,2,180063,77,FINISHED,

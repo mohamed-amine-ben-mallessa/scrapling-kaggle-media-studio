@@ -1,0 +1,41 @@
+# Secrets & Environnement
+.env
+.env.*
+!.env.example
+.kaggle/
+.config/
+.netrc
+.sudo_as_admin_successful
+.bash*
+.profile
+.python_history
+
+# Médias lourds & Archives locales (0 MP4 dans Git)
+*.mp4
+*.mkv
+*.webm
+*.mov
+*.avi
+*.zip
+*.tar.gz
+
+# Sorties d'exécution & Données privées de créateurs
+downloads/
+kaggle_output/
+*/kaggle/
+*/kaggle_reports/
+ReelForensics/output/
+ReelForensics/output_v2/
+Instagrapling/targets.txt
+*.log
+
+# Cache Python & Navigateurs
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+.cache/
+.local/

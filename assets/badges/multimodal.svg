@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="24" viewBox="0 0 328 24" role="img" aria-label="Multimodal AI: Whisper · Qwen2.5-VL · EasyOCR">
+  <rect width="328" height="24" rx="6" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+  <path d="M 106 0 H 322 A 6 6 0 0 1 328 6 V 18 A 6 6 0 0 1 322 24 H 106 Z" fill="#7C3AED"/>
+  <text x="53.0" y="15.5" text-anchor="middle" fill="#CBD5E1" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11" font-weight="600">Multimodal AI</text>
+  <text x="217.0" y="15.5" text-anchor="middle" fill="#FFFFFF" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11" font-weight="800">Whisper · Qwen2.5-VL · EasyOCR</text>
+</svg>

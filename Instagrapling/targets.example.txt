@@ -1,0 +1,10 @@
+# Exemple de fichier de cibles pour Instagrapling
+# Copiez ce fichier vers targets.txt : cp Instagrapling/targets.example.txt Instagrapling/targets.txt
+
+# === Reels individuels ===
+https://www.instagram.com/reel/SHORTCODE_EXEMPLE_1/
+https://www.instagram.com/reel/SHORTCODE_EXEMPLE_2/
+
+# === Profils créateurs complets ===
+https://www.instagram.com/nom_du_createur_1/
+https://www.instagram.com/nom_du_createur_2/

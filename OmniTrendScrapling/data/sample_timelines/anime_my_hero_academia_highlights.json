@@ -1,0 +1,31 @@
+{
+  "prefix": "anime_my_hero_academia",
+  "duration_s": 89.94,
+  "has_audio": false,
+  "scene_cuts_detected": 110,
+  "timeline_plot": "/home/user/OmniTrendScrapling/data/sample_timelines/anime_my_hero_academia_timeline_peaks.png",
+  "highlights": [
+    {
+      "rank": 1,
+      "start_s": 13.62,
+      "end_s": 26.88,
+      "duration_s": 13.25,
+      "peak_s": 20.0,
+      "climax_score": 59.6,
+      "visual_motion_score": 60.82,
+      "cut_density_score": 57.62,
+      "audio_energy_score": 0.0
+    },
+    {
+      "rank": 2,
+      "start_s": 39.38,
+      "end_s": 52.88,
+      "duration_s": 13.5,
+      "peak_s": 52.0,
+      "climax_score": 57.58,
+      "visual_motion_score": 59.4,
+      "cut_density_score": 54.6,
+      "audio_energy_score": 0.0
+    }
+  ]
+}

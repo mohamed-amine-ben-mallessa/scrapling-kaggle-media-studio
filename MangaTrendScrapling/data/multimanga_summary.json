@@ -1,0 +1,524 @@
+{
+  "total_series": 11,
+  "total_episodes_indexed": 832,
+  "total_sakuga_sequences": 2781,
+  "top_by_series": {
+    "hunter_x_hunter": [
+      {
+        "code": "E126",
+        "abs_ep": 126,
+        "title": "Zero × And × Rose",
+        "imdb_rating": 9.9,
+        "imdb_votes": 20739,
+        "sakuga_clips": 0,
+        "master_score": 94.6
+      },
+      {
+        "code": "E135",
+        "abs_ep": 135,
+        "title": "This Day × And × This Moment",
+        "imdb_rating": 9.9,
+        "imdb_votes": 16176,
+        "sakuga_clips": 0,
+        "master_score": 94.42
+      },
+      {
+        "code": "E131",
+        "abs_ep": 131,
+        "title": "Anger × And × Light",
+        "imdb_rating": 9.9,
+        "imdb_votes": 22574,
+        "sakuga_clips": 0,
+        "master_score": 94.3
+      },
+      {
+        "code": "E047",
+        "abs_ep": 47,
+        "title": "Condition × And × Condition",
+        "imdb_rating": 9.7,
+        "imdb_votes": 8862,
+        "sakuga_clips": 0,
+        "master_score": 90.99
+      },
+      {
+        "code": "E051",
+        "abs_ep": 51,
+        "title": "A × Brutal × Battlefield",
+        "imdb_rating": 9.5,
+        "imdb_votes": 7245,
+        "sakuga_clips": 0,
+        "master_score": 88.23
+      }
+    ],
+    "hunter_x_hunter_1999": [
+      {
+        "code": "E056",
+        "abs_ep": 56,
+        "title": "Scarlet Eyes × Duel × Cost of Life",
+        "imdb_rating": 8.9,
+        "imdb_votes": 263,
+        "sakuga_clips": 5,
+        "master_score": 74.43
+      },
+      {
+        "code": "E062",
+        "abs_ep": 62,
+        "title": "Kurapika × Friends × End of Spiders",
+        "imdb_rating": 8.9,
+        "imdb_votes": 287,
+        "sakuga_clips": 4,
+        "master_score": 73.36
+      },
+      {
+        "code": "E055",
+        "abs_ep": 55,
+        "title": "Uvo × Kurapika × Melody of Determination",
+        "imdb_rating": 8.5,
+        "imdb_votes": 194,
+        "sakuga_clips": 7,
+        "master_score": 73.01
+      },
+      {
+        "code": "E028",
+        "abs_ep": 28,
+        "title": "Chatting × Excuses × Endurance",
+        "imdb_rating": 8.0,
+        "imdb_votes": 194,
+        "sakuga_clips": 7,
+        "master_score": 72.56
+      },
+      {
+        "code": "E042",
+        "abs_ep": 42,
+        "title": "Hisoka's Love × Showdown × Gon's Resolve",
+        "imdb_rating": 8.4,
+        "imdb_votes": 193,
+        "sakuga_clips": 5,
+        "master_score": 71.25
+      }
+    ],
+    "one_piece_modern": [
+      {
+        "code": "E1015",
+        "abs_ep": 1015,
+        "title": "Straw Hat Luffy! The Man Who Will Become the King of the Pirates!",
+        "imdb_rating": 9.8,
+        "imdb_votes": 93014,
+        "sakuga_clips": 22,
+        "master_score": 93.71
+      },
+      {
+        "code": "E1062",
+        "abs_ep": 1062,
+        "title": "The Three-Sword Style of the Supreme King! Zoro vs. King",
+        "imdb_rating": 9.7,
+        "imdb_votes": 105116,
+        "sakuga_clips": 13,
+        "master_score": 92.53
+      },
+      {
+        "code": "E1089",
+        "abs_ep": 1089,
+        "title": "Entering a New Chapter! Luffy and Sabo's Paths!",
+        "imdb_rating": 9.7,
+        "imdb_votes": 37109,
+        "sakuga_clips": 8,
+        "master_score": 92.41
+      },
+      {
+        "code": "E1100",
+        "abs_ep": 1100,
+        "title": "Powers on a Different Level! Luffy vs. Lucci!",
+        "imdb_rating": 9.7,
+        "imdb_votes": 35522,
+        "sakuga_clips": 18,
+        "master_score": 92.4
+      },
+      {
+        "code": "E1112",
+        "abs_ep": 1112,
+        "title": "Clash! Shanks vs. Eustass Kid",
+        "imdb_rating": 9.7,
+        "imdb_votes": 35192,
+        "sakuga_clips": 15,
+        "master_score": 92.4
+      }
+    ],
+    "jujutsu_kaisen": [
+      {
+        "code": "S03E12",
+        "abs_ep": 59,
+        "title": "Sendai Colony",
+        "imdb_rating": 9.8,
+        "imdb_votes": 49749,
+        "sakuga_clips": 18,
+        "master_score": 93.64
+      },
+      {
+        "code": "S03E04",
+        "abs_ep": 51,
+        "title": "Perfect Preparation",
+        "imdb_rating": 9.7,
+        "imdb_votes": 41490,
+        "sakuga_clips": 8,
+        "master_score": 92.43
+      },
+      {
+        "code": "S02E16",
+        "abs_ep": 40,
+        "title": "Thunderclap",
+        "imdb_rating": 9.7,
+        "imdb_votes": 28167,
+        "sakuga_clips": 14,
+        "master_score": 92.22
+      },
+      {
+        "code": "S02E17",
+        "abs_ep": 41,
+        "title": "Thunderclap - Part 2",
+        "imdb_rating": 9.7,
+        "imdb_votes": 27112,
+        "sakuga_clips": 34,
+        "master_score": 92.19
+      },
+      {
+        "code": "S02E04",
+        "abs_ep": 28,
+        "title": "Hidden Inventory: Part 4",
+        "imdb_rating": 9.6,
+        "imdb_votes": 21237,
+        "sakuga_clips": 11,
+        "master_score": 90.8
+      }
+    ],
+    "bleach_tybw": [
+      {
+        "code": "S01E06",
+        "abs_ep": 6,
+        "title": "The Fire",
+        "imdb_rating": 9.7,
+        "imdb_votes": 36463,
+        "sakuga_clips": 11,
+        "master_score": 93.92
+      },
+      {
+        "code": "S04E05",
+        "abs_ep": 45,
+        "title": "Defend You",
+        "imdb_rating": 9.7,
+        "imdb_votes": 102472,
+        "sakuga_clips": 28,
+        "master_score": 92.56
+      },
+      {
+        "code": "S04E04",
+        "abs_ep": 44,
+        "title": "The Perfect Crimson",
+        "imdb_rating": 9.5,
+        "imdb_votes": 56571,
+        "sakuga_clips": 9,
+        "master_score": 89.56
+      },
+      {
+        "code": "S03E09",
+        "abs_ep": 35,
+        "title": "Don't Chase A Shadow",
+        "imdb_rating": 9.6,
+        "imdb_votes": 41578,
+        "sakuga_clips": 7,
+        "master_score": 89.51
+      },
+      {
+        "code": "S01E07",
+        "abs_ep": 7,
+        "title": "Born in the Dark",
+        "imdb_rating": 9.6,
+        "imdb_votes": 26313,
+        "sakuga_clips": 3,
+        "master_score": 89.25
+      }
+    ],
+    "solo_leveling": [
+      {
+        "code": "S02E12",
+        "abs_ep": 24,
+        "title": "Are You the King of Humans",
+        "imdb_rating": 9.6,
+        "imdb_votes": 28811,
+        "sakuga_clips": 17,
+        "master_score": 91.07
+      },
+      {
+        "code": "S02E06",
+        "abs_ep": 18,
+        "title": "Don't Look Down on My Guys",
+        "imdb_rating": 9.5,
+        "imdb_votes": 21025,
+        "sakuga_clips": 15,
+        "master_score": 89.64
+      },
+      {
+        "code": "S02E02",
+        "abs_ep": 14,
+        "title": "I Suppose You Aren't Aware",
+        "imdb_rating": 9.4,
+        "imdb_votes": 16188,
+        "sakuga_clips": 13,
+        "master_score": 88.25
+      },
+      {
+        "code": "S02E08",
+        "abs_ep": 20,
+        "title": "Looking Up Was Tiring Me Out",
+        "imdb_rating": 9.3,
+        "imdb_votes": 17109,
+        "sakuga_clips": 11,
+        "master_score": 87.14
+      },
+      {
+        "code": "S01E06",
+        "abs_ep": 6,
+        "title": "The Real Hunt Begins",
+        "imdb_rating": 9.2,
+        "imdb_votes": 13092,
+        "sakuga_clips": 10,
+        "master_score": 86.64
+      }
+    ],
+    "dandadan": [
+      {
+        "code": "S01E07",
+        "abs_ep": 7,
+        "title": "To a Kinder World",
+        "imdb_rating": 9.7,
+        "imdb_votes": 20998,
+        "sakuga_clips": 31,
+        "master_score": 93.11
+      },
+      {
+        "code": "S01E04",
+        "abs_ep": 4,
+        "title": "Kicking Turbo Granny's Ass",
+        "imdb_rating": 8.9,
+        "imdb_votes": 7106,
+        "sakuga_clips": 22,
+        "master_score": 83.67
+      },
+      {
+        "code": "S02E04",
+        "abs_ep": 16,
+        "title": "Yabasugi jan yo",
+        "imdb_rating": 8.9,
+        "imdb_votes": 3785,
+        "sakuga_clips": 27,
+        "master_score": 80.61
+      },
+      {
+        "code": "S01E01",
+        "abs_ep": 1,
+        "title": "That's How Love Starts, Ya Know!",
+        "imdb_rating": 8.6,
+        "imdb_votes": 7944,
+        "sakuga_clips": 20,
+        "master_score": 79.96
+      },
+      {
+        "code": "S02E02",
+        "abs_ep": 14,
+        "title": "Jashi",
+        "imdb_rating": 8.8,
+        "imdb_votes": 4169,
+        "sakuga_clips": 15,
+        "master_score": 79.71
+      }
+    ],
+    "frieren": [
+      {
+        "code": "S01E26",
+        "abs_ep": 26,
+        "title": "The Height of Magic",
+        "imdb_rating": 9.4,
+        "imdb_votes": 6815,
+        "sakuga_clips": 20,
+        "master_score": 89.45
+      },
+      {
+        "code": "S02E08",
+        "abs_ep": 36,
+        "title": "Rippana saigo",
+        "imdb_rating": 9.6,
+        "imdb_votes": 6362,
+        "sakuga_clips": 28,
+        "master_score": 89.29
+      },
+      {
+        "code": "S01E10",
+        "abs_ep": 10,
+        "title": "A Powerful Mage",
+        "imdb_rating": 9.4,
+        "imdb_votes": 7983,
+        "sakuga_clips": 9,
+        "master_score": 88.93
+      },
+      {
+        "code": "S01E09",
+        "abs_ep": 9,
+        "title": "Aura the Guillotine",
+        "imdb_rating": 9.3,
+        "imdb_votes": 7234,
+        "sakuga_clips": 22,
+        "master_score": 88.3
+      },
+      {
+        "code": "S01E21",
+        "abs_ep": 21,
+        "title": "The World of Magic",
+        "imdb_rating": 9.1,
+        "imdb_votes": 5371,
+        "sakuga_clips": 11,
+        "master_score": 86.09
+      }
+    ],
+    "demon_slayer": [
+      {
+        "code": "S01E19",
+        "abs_ep": 19,
+        "title": "Hinokami",
+        "imdb_rating": 9.7,
+        "imdb_votes": 25038,
+        "sakuga_clips": 7,
+        "master_score": 93.81
+      },
+      {
+        "code": "S04E08",
+        "abs_ep": 63,
+        "title": "The Hashira Unite",
+        "imdb_rating": 9.7,
+        "imdb_votes": 28615,
+        "sakuga_clips": 34,
+        "master_score": 92.15
+      },
+      {
+        "code": "S02E07",
+        "abs_ep": 33,
+        "title": "Set Your Heart Ablaze",
+        "imdb_rating": 9.7,
+        "imdb_votes": 14229,
+        "sakuga_clips": 20,
+        "master_score": 91.41
+      },
+      {
+        "code": "S02E17",
+        "abs_ep": 43,
+        "title": "Never Give Up",
+        "imdb_rating": 9.8,
+        "imdb_votes": 33166,
+        "sakuga_clips": 5,
+        "master_score": 90.97
+      },
+      {
+        "code": "S02E06",
+        "abs_ep": 32,
+        "title": "Akaza",
+        "imdb_rating": 9.5,
+        "imdb_votes": 9562,
+        "sakuga_clips": 19,
+        "master_score": 88.61
+      }
+    ],
+    "black_clover": [
+      {
+        "code": "E171",
+        "abs_ep": 171,
+        "title": "The Highest vs. the Lowest",
+        "imdb_rating": 9.8,
+        "imdb_votes": 49654,
+        "sakuga_clips": 7,
+        "master_score": 92.01
+      },
+      {
+        "code": "E162",
+        "abs_ep": 162,
+        "title": "The Great War Breaks Out",
+        "imdb_rating": 9.7,
+        "imdb_votes": 9670,
+        "sakuga_clips": 8,
+        "master_score": 91.92
+      },
+      {
+        "code": "E117",
+        "abs_ep": 117,
+        "title": "Breaking the Seal",
+        "imdb_rating": 9.7,
+        "imdb_votes": 6036,
+        "sakuga_clips": 8,
+        "master_score": 90.19
+      },
+      {
+        "code": "E166",
+        "abs_ep": 166,
+        "title": "Captain: Yami Sukehiro",
+        "imdb_rating": 9.7,
+        "imdb_votes": 8847,
+        "sakuga_clips": 6,
+        "master_score": 90.19
+      },
+      {
+        "code": "E167",
+        "abs_ep": 167,
+        "title": "Black Oath",
+        "imdb_rating": 9.3,
+        "imdb_votes": 28986,
+        "sakuga_clips": 11,
+        "master_score": 90.18
+      }
+    ],
+    "chainsaw_man": [
+      {
+        "code": "S01E08",
+        "abs_ep": 8,
+        "title": "Gunfire",
+        "imdb_rating": 9.4,
+        "imdb_votes": 10453,
+        "sakuga_clips": 10,
+        "master_score": 89.04
+      },
+      {
+        "code": "S01E09",
+        "abs_ep": 9,
+        "title": "From Kyoto",
+        "imdb_rating": 9.2,
+        "imdb_votes": 8692,
+        "sakuga_clips": 4,
+        "master_score": 84.7
+      },
+      {
+        "code": "S01E01",
+        "abs_ep": 1,
+        "title": "Dog and Chainsaw",
+        "imdb_rating": 8.6,
+        "imdb_votes": 10727,
+        "sakuga_clips": 14,
+        "master_score": 81.08
+      },
+      {
+        "code": "S01E03",
+        "abs_ep": 3,
+        "title": "Meowy's Whereabouts",
+        "imdb_rating": 8.5,
+        "imdb_votes": 8100,
+        "sakuga_clips": 12,
+        "master_score": 79.92
+      },
+      {
+        "code": "S01E12",
+        "abs_ep": 12,
+        "title": "Katana vs. Chainsaw",
+        "imdb_rating": 8.8,
+        "imdb_votes": 6870,
+        "sakuga_clips": 3,
+        "master_score": 79.0
+      }
+    ]
+  }
+}
