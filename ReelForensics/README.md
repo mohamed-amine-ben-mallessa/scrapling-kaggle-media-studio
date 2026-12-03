@@ -39,6 +39,8 @@
   <img src="../assets/boards/board_cinema_hypercut_v2.png" alt="Planche Forensique Cinema Hypercut V2" width="100%"/>
   <br/><br/>
   <img src="../assets/boards/board_dark_minimal_arabic_v2.png" alt="Planche Forensique Dark Minimal Arabic V2" width="100%"/>
+  <br/><br/>
+  <img src="../assets/boards/board_motion_design_dvebqccescx_v2.png" alt="Planche Forensique Motion Design Breakdown V2" width="100%"/>
 </div>
 
 ---

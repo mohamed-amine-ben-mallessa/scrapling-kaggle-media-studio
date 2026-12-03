@@ -251,6 +251,12 @@ Toutes les planches ci-dessous sont des **sorties réelles non retouchées** gé
 #### 7. Archétype *Clean-Feed Fast-Cut Esthétique* (`39,7 cuts/min` · Sans Sous-Titres Incrustés)
 <img src="./assets/boards/board_cleanfeed_fastcut_v2.png" alt="Planche Forensique V2 — Clean-Feed Fast-Cut" width="100%"/>
 
+#### 8. Archétype *Motion Design & Breakdown After Effects* (`38,5 cuts/min` · Split-Screen UI · Accent Cobalt `#1410F3`)
+<img src="./assets/boards/board_motion_design_dvebqccescx_v2.png" alt="Planche Forensique V2 — Motion Design Breakdown" width="100%"/>
+
+#### 9. Archétype *Kinetic Typography & Boucle OLED Continue* (`8,0 s` Sans Cut · `483` Blocs OCR · Accent Lilas `#A381C8` sur `#020003`)
+<img src="./assets/boards/board_motion_design_dgcvtzeyvck_v2.png" alt="Planche Forensique V2 — Kinetic Typography Loop" width="100%"/>
+
 </details>
 
 ---
@@ -300,7 +306,8 @@ Tous les chronométrages ci-dessous ont été mesurés **de bout en bout (End-to
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
 | **`Instagrapling`** *(Profil unitaire)* | Scrapling Local + Kaggle 4-vCPU (`4 workers`) | `72 / 72` Reels HD (`281,42 Mo`) | **`34,0 s`** | **`2,12 Reels / s`** (`0,47 s/Reel`) | **`0 Mo`** | `0 erreur` |
 | **`Instagrapling`** *(Batch multi-profils)* | Scrapling Local + Kaggle 4-vCPU (`4 workers`) | `427 / 427` Reels HD (`1 338,18 Mo`) | **`857,4 s`** *(14m 17s)* | **`~30 Reels / min`** | **`0 Mo`** | `0 erreur` |
-| **`Instagrapling`** *(Campagne Lots 1→9)* | Scrapling Local + `9` Runs Kaggle Privés | **`2 360` Reels** sur `29` créateurs (**`16,06 Go`**) | **Cumulé sur 9 lots** | **`100 %` complétion CDN** | **`0 Mo`** | `0 erreur` |
+| **`Instagrapling`** *(Profil Motion Design)* | Scrapling Stealth + Kaggle 4-vCPU (`4 workers`) | `21 / 21` Reels HD (`48,44 Mo`) | **`113,0 s`** *(dl CDN)* | **`100 %` complétion CDN** | **`0 Mo`** | `0 erreur` |
+| **`Instagrapling`** *(Campagne Lots 1→10)* | Scrapling Local + `10` Runs Kaggle Privés | **`2 381` Reels** sur `30` créateurs (**`16,11 Go`**) | **Cumulé sur 10 lots** | **`100 %` complétion CDN** | **`0 Mo`** | `0 erreur` |
 | **`ReelForensics V2`** *(Mode GPU T4)* | Kaggle **GPU Tesla T4 16 Go** (`Qwen2.5-VL-3B` FP16 + `Whisper` + `EasyOCR`) | `5` Reels complets → `5` Planches UHD + Studio HTML | **`216,3 s`** *(3m 36s)* | **`43,3 s / Reel`** *(tout inclus)* | **`0 Mo`** | `0 erreur` |
 | **`ReelForensics V2`** *(Mode CPU Express)* | Kaggle **4-vCPU MKL** (`BLIP` float32 batché + `EasyOCR` 720p + `Whisper base`) | `7` Reels multilingues → `7` Planches `3080×2940` + HTML | **`586,1 s`** *(9m 46s)* | **`83,7 s / Reel`** *(sans GPU)* | **`0 Mo`** | `0 erreur` |
 | **`OmniTrendScrapling`** | Scrapling (IMDb + AniList + YT) + Kaggle Clipper | `7` sources longues → **`28` clips HD** (`14` `16:9` + `14` `9:16`, `190,4 Mo`) | **`1 005,7 s`** *(16m 46s)* | **`35,9 s / clip HD`** | **`0 Mo`** | `0 erreur` |
