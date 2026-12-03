@@ -12,6 +12,12 @@
 <img src="./assets/badges/tests_passing.svg" alt="Tests 4/4 PASS" height="24"/>
 <img src="./assets/badges/license_mit.svg" alt="MIT License" height="24"/>
 
+<br/>
+
+<a href="https://github.com/mohamed-amine-ben-mallessa/scrapling-kaggle-media-studio/actions/workflows/ci.yml"><img src="https://github.com/mohamed-amine-ben-mallessa/scrapling-kaggle-media-studio/actions/workflows/ci.yml/badge.svg" alt="CI status"/></a>
+<a href="https://github.com/mohamed-amine-ben-mallessa/scrapling-kaggle-media-studio/stargazers"><img src="https://img.shields.io/github/stars/mohamed-amine-ben-mallessa/scrapling-kaggle-media-studio?style=flat&logo=github&label=stars" alt="GitHub stars"/></a>
+<a href="https://github.com/mohamed-amine-ben-mallessa/scrapling-kaggle-media-studio/forks"><img src="https://img.shields.io/github/forks/mohamed-amine-ben-mallessa/scrapling-kaggle-media-studio?style=flat&logo=github&label=forks" alt="GitHub forks"/></a>
+
 <br/><br/>
 
 **The all-in-one open-source suite for stealth web collection (`Scrapling`), automatic video climax detection (`16:9` & `9:16`) and multimodal UHD video forensics (`3080 × 2940 px`) — fully orchestrated on Kaggle Cloud, with zero `.mp4` file stored locally.**
