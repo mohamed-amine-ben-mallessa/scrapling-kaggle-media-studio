@@ -12,53 +12,53 @@
 &nbsp;&nbsp;
 <img src="../assets/logos/kaggle.svg" width="48" height="48" alt="Kaggle"/>
 
-# ShinobiScrapling — Classement Multi-Sources des `1 013` Épisodes (*Naruto* · *Shippuden* · *Boruto*)
+# ShinobiScrapling — Multi-Source Ranking of `1,013` Episodes (*Naruto* · *Shippuden* · *Boruto*)
 
-**Agrégation automatique de 4 sources publiques via `Scrapling`, filtrage strict des épisodes hors-série (*Fillers*) et découpage Cloud des combats les plus iconiques en `16:9` et `9:16`.**
+**Automatic aggregation of 4 public sources through `Scrapling`, strict off-canon (*Filler*) filtering and cloud cutting of the most iconic fights in `16:9` and `9:16`.**
 
-[Retour au Monorepo Principal](../README.md)
+[Back to the main monorepo](../README.md) · [Français](../README.fr.md)
 
 </div>
 
 ---
 
-## Comment les `1 013` Épisodes sont Classés & Découpés ?
+## How Are the `1,013` Episodes Ranked & Cut?
 
-1. **`shinobi_sources.py` — Fusion de 4 Sources `Scrapling`** :
-   - **TVMaze** : indexation complète des `220` épisodes *Naruto*, `500` *Naruto Shippuden* et `293` *Boruto* (`1 013` épisodes au total).
-   - **AnimeFillerList** : étiquetage précis *Manga Canon* vs *Filler* pour écarter automatiquement les hors-série.
-   - **MyAnimeList Forum Polls** : extraction du taux de votes `5★` de la communauté par épisode.
-   - **Sakugabooru** : comptage des coupes d'animation *sakuga* et de leurs scores par numéro d'épisode.
-2. **Détection de Climax Audio + Mouvement (`moment_detector.py`)** :
-   - Sur chaque épisode du Top (ex. *Shippuden Ép. 477 Naruto vs Sasuke*, *Boruto Ép. 65*, *Shippuden Ép. 167*, *Ép. 375*), analyse l'énergie RMS audio (`FFmpeg`) et la dynamique visuelle image par image (`OpenCV`) pour extraire `2` séquences culminantes sans chevauchement.
-3. **Orchestration Cloud (`kaggle_shinobi_cli.py`)** :
-   - Exécute l'intégralité du téléchargement **Dailymotion** et de l'encodage `16:9` + `9:16` dans un Notebook Kaggle privé (`0` fichier vidéo stocké en local).
+1. **`shinobi_sources.py` — Merging 4 `Scrapling` Sources**:
+   - **TVMaze**: complete indexing of `220` *Naruto* episodes, `500` *Naruto Shippuden* and `293` *Boruto* (`1,013` episodes in total).
+   - **AnimeFillerList**: precise *Manga Canon* vs *Filler* labeling to automatically discard off-canon episodes.
+   - **MyAnimeList Forum Polls**: extraction of the community `5★` vote rate per episode.
+   - **Sakugabooru**: counting of *sakuga* animation cuts and their scores per episode number.
+2. **Audio + Motion Climax Detection (`moment_detector.py`)**:
+   - On every Top episode (e.g. *Shippuden Ep. 477 Naruto vs Sasuke*, *Boruto Ep. 65*, *Shippuden Ep. 167*, *Ep. 375*), analyzes audio RMS energy (`FFmpeg`) and frame-by-frame visual dynamics (`OpenCV`) to extract `2` non-overlapping peak sequences.
+3. **Cloud Orchestration (`kaggle_shinobi_cli.py`)**:
+   - Runs the entire **Dailymotion** download and `16:9` + `9:16` encoding inside a private Kaggle Notebook (`0` video file stored locally).
 
 ---
 
-## Panorama des `1 013` Épisodes & Courbe de Climax
+## The `1,013`-Episode Panorama & Climax Curve
 
 <div align="center">
-  <img src="../assets/charts/panorama_1013_naruto_episodes.png" alt="Panorama complet des 1013 épisodes Naruto" width="100%"/>
+  <img src="../assets/charts/panorama_1013_naruto_episodes.png" alt="Full panorama of 1,013 Naruto episodes" width="100%"/>
   <br/><br/>
-  <img src="../assets/charts/naruto_shippuden_ep477_peaks.png" alt="Climax détectés Naruto Shippuden Ep 477" width="90%"/>
+  <img src="../assets/charts/naruto_shippuden_ep477_peaks.png" alt="Detected climaxes Naruto Shippuden Ep 477" width="90%"/>
 </div>
 
 ---
 
-## Temps d'Exécution Vérifié
+## Verified Runtime
 
-- **Run End-to-End sur Kaggle Cloud** : **`839,4 s` (`13 min 59 s`)** pour le Top `6` des épisodes légendaires → **`24` clips HD** (`12` masters `16:9` `68,12 Mo` + `12` masters `9:16` `57,52 Mo`, `0` erreur, `0` `.mp4` en local).
+- **End-to-end run on Kaggle Cloud**: **`839.4 s` (`13 min 59 s`)** for the Top `6` legendary episodes → **`24` HD clips** (`12` `16:9` masters `68.12 MB` + `12` `9:16` masters `57.52 MB`, `0` error, `0` `.mp4` stored locally).
 
 ---
 
-## Commandes CLI
+## CLI Commands
 
 ```bash
-# 1. Calculer le classement multi-sources des 1 013 épisodes en local
+# 1. Compute the multi-source ranking of the 1,013 episodes locally
 python3 ShinobiScrapling/shinobi_pipeline.py --rank-only
 
-# 2. Découper automatiquement le Top des épisodes sur Kaggle Cloud privé (16:9 + 9:16)
+# 2. Automatically cut the Top episodes on private Kaggle Cloud (16:9 + 9:16)
 python3 ShinobiScrapling/kaggle_shinobi_cli.py deploy
 python3 ShinobiScrapling/kaggle_shinobi_cli.py status -w
 ```

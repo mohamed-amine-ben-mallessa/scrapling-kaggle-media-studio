@@ -1,0 +1,19 @@
+---
+name: Feature request
+about: Suggest a new connector, pipeline or improvement
+title: "[feat] "
+labels: enhancement
+assignees: ""
+---
+
+## Problem
+
+What are you trying to achieve that is currently hard or impossible?
+
+## Proposed solution
+
+## Alternatives considered
+
+## Additional context
+
+New platform connector? Mention the platform, the public endpoint/format and the signals you would extract.

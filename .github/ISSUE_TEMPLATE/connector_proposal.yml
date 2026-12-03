@@ -1,0 +1,26 @@
+---
+name: Connector proposal
+about: Propose a new data source for Scrapling extraction
+title: "[connector] "
+labels: connector
+assignees: ""
+---
+
+## Platform
+
+## Public endpoint / data format
+
+## Signals to extract
+
+- [ ] Video / media URLs
+- [ ] Engagement metrics
+- [ ] Episode or catalog metadata
+- [ ] Heatmap / ranking data
+- [ ] Other:
+
+## Which module would use it?
+
+## Zéro-MP4 compatibility
+
+- [ ] Metadata only (lightweight JSON/CSV)
+- [ ] Media URL resolved on Kaggle Cloud

@@ -1,0 +1,35 @@
+---
+name: Bug report
+about: Something does not work as documented
+title: "[bug] "
+labels: bug
+assignees: ""
+---
+
+## Description
+
+A clear and concise description of the bug.
+
+## Environment
+
+- OS:
+- Python version:
+- Execution mode: local indexing / Kaggle CPU / Kaggle T4 GPU
+- Module and file:
+
+## Reproduction
+
+```bash
+# exact command(s)
+```
+
+## Expected behavior
+
+## Actual behavior / traceback
+
+```text
+```
+
+## Additional context
+
+Screenshots, logs, sample catalog (redact any token or personal URL).
