@@ -366,7 +366,7 @@ def cmd_deploy(args: argparse.Namespace) -> None:
     kernel_ref = f"{username}/{args.slug}"
     src_kernels = [
         (sk if "/" in sk else f"{username}/{sk}")
-        for sk in (args.source_kernels or [f"{username}/{s}" for s in DEFAULT_SOURCE_KERNEL_SLUGS])
+        for sk in (args.source_kernels or [f"{username}/{s}" for s in DEFAULT_SOURCE_KERNELS])
     ]
     meta = {
         "id": kernel_ref,

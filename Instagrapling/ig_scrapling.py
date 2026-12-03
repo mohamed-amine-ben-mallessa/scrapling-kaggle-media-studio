@@ -8,7 +8,6 @@ Référence Scrapling : https://github.com/D4Vinci/Scrapling
 
 from __future__ import annotations
 
-import asyncio
 import csv
 import html
 import json

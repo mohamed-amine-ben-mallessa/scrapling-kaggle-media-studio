@@ -29,7 +29,6 @@ from typing import Any, Dict, List
 
 from ig_scrapling import (
     InstagramScraplingClient,
-    VideoItem,
     export_profile_index,
     extract_username,
 )

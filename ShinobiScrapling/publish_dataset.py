@@ -27,7 +27,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Dict, List
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 DATA_SRC_DIR = PROJECT_ROOT / "data"
