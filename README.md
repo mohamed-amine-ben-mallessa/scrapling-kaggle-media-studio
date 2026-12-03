@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="./assets/banner-hero.svg" alt="Scrapling × Kaggle Cloud Media Intelligence & Multimodal Video Forensics Studio" width="100%"/>
+<img src="./assets/banner-hero.svg?v=2" alt="Scrapling × Kaggle Cloud Media Intelligence & Multimodal Video Forensics Studio" width="100%"/>
 
 <br/>
 
-<img src="./assets/badges/python.svg" alt="Python 3.11-3.13" height="24"/>
-<img src="./assets/badges/scrapling.svg" alt="Scrapling TLS + Stealth" height="24"/>
-<img src="./assets/badges/kaggle_cloud.svg" alt="Kaggle Cloud CPU & GPU T4" height="24"/>
-<img src="./assets/badges/multimodal.svg" alt="Whisper + Qwen2.5-VL + EasyOCR" height="24"/>
-<img src="./assets/badges/zero_mp4.svg" alt="0 Local MP4" height="24"/>
-<img src="./assets/badges/tests_passing.svg" alt="Tests 7/7 PASS" height="24"/>
-<img src="./assets/badges/license_mit.svg" alt="MIT License" height="24"/>
+<img src="./assets/badges/python.svg?v=2" alt="Python 3.11-3.13" height="24"/>
+<img src="./assets/badges/scrapling.svg?v=2" alt="Scrapling TLS + Stealth" height="24"/>
+<img src="./assets/badges/kaggle_cloud.svg?v=2" alt="Kaggle Cloud CPU & GPU T4" height="24"/>
+<img src="./assets/badges/multimodal.svg?v=2" alt="Whisper + Qwen2.5-VL + EasyOCR" height="24"/>
+<img src="./assets/badges/zero_mp4.svg?v=2" alt="0 Local MP4" height="24"/>
+<img src="./assets/badges/tests_passing.svg?v=2" alt="Tests 7/7 PASS" height="24"/>
+<img src="./assets/badges/license_mit.svg?v=2" alt="MIT License" height="24"/>
 
 <br/>
 
@@ -79,7 +79,7 @@ Building a pipeline to analyze viral videos (Instagram Reels, blockbuster movies
 ## Architecture & "Zero Local MP4" Philosophy
 
 <div align="center">
-  <img src="./assets/architecture-flow.svg" alt="End-to-end architecture from Scrapling to Kaggle Cloud" width="100%"/>
+  <img src="./assets/architecture-flow.svg?v=2" alt="End-to-end architecture from Scrapling to Kaggle Cloud" width="100%"/>
 </div>
 
 ### The data flow in 3 watertight stages
