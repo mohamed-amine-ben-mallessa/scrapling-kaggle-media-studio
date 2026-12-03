@@ -27,9 +27,10 @@ sys.path.insert(0, str(REPO_ROOT / "ReelForensics"))
 
 
 def test_strict_compilation() -> int:
+    excluded = {"__pycache__", "build", "dist", "node_modules"}
     py_files = sorted(
         p for p in REPO_ROOT.rglob("*.py")
-        if not any(part.startswith(".") or part == "__pycache__" for part in p.parts)
+        if not any(part.startswith(".") or part in excluded or part.endswith(".egg-info") for part in p.parts)
     )
     with warnings.catch_warnings():
         warnings.simplefilter("error", SyntaxWarning)
