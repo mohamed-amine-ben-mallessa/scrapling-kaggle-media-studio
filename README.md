@@ -271,6 +271,8 @@ Each monorepo connector uses **Scrapling** with specialized extractors and never
 
 Every board below is a **real, unretouched output** generated automatically by `ReelForensics V2` (`3080 × 2940 px`) and by the `OmniTrend` / `MangaTrend` / `Shinobi` climax detectors on Kaggle Cloud.
 
+> **Image credits.** Boards are generated from **public** Reels and keep the original creator handle visible. All rights remain with the creators. If you own a Reel shown here and want it removed, open an issue with its shortcode and it will be deleted.
+
 ### `ReelForensics V2` Forensic Boards (`3080 × 2940 px`)
 
 #### 1. *Storytelling Split-Screen & Ultra-Fast Pacing* archetype (`270.2 words/min` · `Split-Screen 50/50`)

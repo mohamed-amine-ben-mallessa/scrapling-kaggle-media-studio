@@ -222,6 +222,8 @@ Chaque connecteur du monorepo utilise **Scrapling** avec des extracteurs spécia
 
 Toutes les planches ci-dessous sont des **sorties réelles non retouchées** générées automatiquement par `ReelForensics V2` (`3080 × 2940 px`) et par les détecteurs de climax `OmniTrend` / `MangaTrend` / `Shinobi` sur Kaggle Cloud.
 
+> **Crédits images.** Les planches sont générées à partir de Reels **publics** et conservent le handle du créateur d'origine. Tous les droits restent ceux des créateurs. Si vous êtes propriétaire d'un Reel affiché et souhaitez son retrait, ouvrez une issue avec son shortcode : il sera supprimé.
+
 ### Planches Forensiques `ReelForensics V2` (`3080 × 2940 px`)
 
 #### 1. Archétype *Storytelling Split-Screen & Pacing Ultra-Rapide* (`270,2 mots/min` · `Split-Screen 50/50`)
