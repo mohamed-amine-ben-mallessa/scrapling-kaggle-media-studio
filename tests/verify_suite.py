@@ -241,6 +241,15 @@ def test_repo_hygiene_and_security() -> int:
     assert len(boards) >= 6, "Planches PNG de démonstration manquantes dans assets/boards/"
     assert len(logos) >= 10, "Logos SVG manquants dans assets/logos/"
 
+    # Les SVG doivent être du XML valide (un '&' non échappé casse le rendu GitHub)
+    import xml.etree.ElementTree as ET
+
+    for svg in (REPO_ROOT / "assets").rglob("*.svg"):
+        try:
+            ET.parse(svg)
+        except ET.ParseError as exc:
+            raise AssertionError(f"SVG invalide {svg}: {exc}") from exc
+
     # Vérifier qu'aucun fichier suivi ne contient de vraie clé KGAT_<32 hex>
     import re
     secret_re = re.compile(r"KGAT_[0-9a-fA-F]{20,}")

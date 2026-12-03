@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="252" height="24" viewBox="0 0 252 24" role="img" aria-label="Tests & Security: 4/4 PASS (1.94s)">
+<svg xmlns="http://www.w3.org/2000/svg" width="252" height="24" viewBox="0 0 252 24" role="img" aria-label="Tests and Security: 7/7 PASS">
   <rect width="252" height="24" rx="6" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
   <path d="M 126 0 H 246 A 6 6 0 0 1 252 6 V 18 A 6 6 0 0 1 246 24 H 126 Z" fill="#16A34A"/>
-  <text x="63.0" y="15.5" text-anchor="middle" fill="#CBD5E1" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11" font-weight="600">Tests & Security</text>
-  <text x="189.0" y="15.5" text-anchor="middle" fill="#FFFFFF" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11" font-weight="800">4/4 PASS (1.94s)</text>
+  <text x="63" y="15.5" text-anchor="middle" fill="#CBD5E1" font-family="system-ui,-apple-system,'Segoe UI',Roboto,'DejaVu Sans',sans-serif" font-size="11" font-weight="600">Tests &amp; Security</text>
+  <text x="189" y="15.5" text-anchor="middle" fill="#FFFFFF" font-family="system-ui,-apple-system,'Segoe UI',Roboto,'DejaVu Sans',sans-serif" font-size="11" font-weight="800">7/7 PASS</text>
 </svg>

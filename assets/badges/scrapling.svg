@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="233" height="24" viewBox="0 0 233 24" role="img" aria-label="Scrapling: TLS Chrome + Stealth">
   <rect width="233" height="24" rx="6" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
   <path d="M 79 0 H 227 A 6 6 0 0 1 233 6 V 18 A 6 6 0 0 1 227 24 H 79 Z" fill="#059669"/>
-  <text x="39.5" y="15.5" text-anchor="middle" fill="#CBD5E1" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11" font-weight="600">Scrapling</text>
-  <text x="156.0" y="15.5" text-anchor="middle" fill="#FFFFFF" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11" font-weight="800">TLS Chrome + Stealth</text>
+  <text x="39.5" y="15.5" text-anchor="middle" fill="#CBD5E1" font-family="system-ui,-apple-system,'Segoe UI',Roboto,'DejaVu Sans',sans-serif" font-size="11" font-weight="600">Scrapling</text>
+  <text x="153" y="15.5" text-anchor="middle" fill="#FFFFFF" font-family="system-ui,-apple-system,'Segoe UI',Roboto,'DejaVu Sans',sans-serif" font-size="10.5" font-weight="800">TLS Chrome + Stealth</text>
 </svg>

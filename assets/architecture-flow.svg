@@ -1,39 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="270" viewBox="0 0 1200 270">
   <rect width="1200" height="270" rx="18" fill="#090d18" stroke="#2a3b5e" stroke-width="2"/>
-  <text x="600" y="36" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="17" fill="#38bdf8">ARCHITECTURE HYBRIDE ZÉRO-STOCKAGE LOCAL (SCRAPLING LOCAL  ───►  KAGGLE CLOUD PRIVÉ  ───►  PLANCHES UHD)</text>
+  <text x="600" y="34" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, 'DejaVu Sans', sans-serif" font-weight="800" font-size="15.5" fill="#38bdf8">ARCHITECTURE HYBRIDE — SCRAPLING LOCAL  ───►  KAGGLE CLOUD PRIVÉ  ───►  PLANCHES UHD</text>
 
   <!-- Step 1 -->
-  <rect x="34" y="62" width="335" height="180" rx="14" fill="#121a2d" stroke="#10b981" stroke-width="2"/>
-  <text x="54" y="92" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="16" fill="#10b981">1. DÉCOUVERTE &amp; INDEXATION (Scrapling)</text>
-  <text x="54" y="120" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#e2e8f0">• FetcherSession (TLS Chrome Impersonation)</text>
-  <text x="54" y="144" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#e2e8f0">• StealthySession (Bypass Cloudflare Turnstile)</text>
-  <text x="54" y="168" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#e2e8f0">• Instagram, IMDb, YouTube Heatmap, AniList</text>
-  <text x="54" y="192" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#e2e8f0">• Sakugabooru, MAL, Dailymotion, TVMaze</text>
-  <text x="54" y="220" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="13" fill="#34d399">⏱ ~1,8s à 25s / cible · JSON/CSV léger</text>
+  <rect x="30" y="58" width="352" height="188" rx="14" fill="#121a2d" stroke="#10b981" stroke-width="2"/>
+  <text x="46" y="88" font-family="Segoe UI, Arial, Helvetica, 'DejaVu Sans', sans-serif" font-weight="800" font-size="15.5" fill="#10b981">1. DÉCOUVERTE &amp; INDEXATION</text>
+  <text x="46" y="116" font-family="Segoe UI, Arial, Helvetica, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#e2e8f0">• FetcherSession (TLS Chrome)</text>
+  <text x="46" y="140" font-family="Segoe UI, Arial, Helvetica, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#e2e8f0">• StealthySession (Cloudflare bypass)</text>
+  <text x="46" y="164" font-family="Segoe UI, Arial, Helvetica, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#e2e8f0">• Instagram, IMDb, YouTube, AniList</text>
+  <text x="46" y="188" font-family="Segoe UI, Arial, Helvetica, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#e2e8f0">• Sakugabooru, MAL, Dailymotion, TVMaze</text>
+  <text x="46" y="218" font-family="Segoe UI, Arial, Helvetica, 'DejaVu Sans', sans-serif" font-weight="700" font-size="12.5" fill="#34d399">⏱ ~1,8s à 25s / cible · JSON/CSV léger</text>
 
   <!-- Arrow 1 -->
-  <line x1="377" y1="152" x2="423" y2="152" stroke="#38bdf8" stroke-width="3"/>
-  <polygon points="423,145 437,152 423,159" fill="#38bdf8"/>
+  <line x1="386" y1="152" x2="416" y2="152" stroke="#38bdf8" stroke-width="3"/>
+  <polygon points="416,145 430,152 416,159" fill="#38bdf8"/>
 
   <!-- Step 2 -->
-  <rect x="444" y="62" width="352" height="180" rx="14" fill="#121a2d" stroke="#20BEFF" stroke-width="2"/>
-  <text x="464" y="92" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="16" fill="#20BEFF">2. EXÉCUTION KAGGLE CLOUD PRIVÉ</text>
-  <text x="464" y="120" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#e2e8f0">• 4 Workers CDN parallèles -&gt; ZIP_STORED (18,5 Go)</text>
-  <text x="464" y="144" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#e2e8f0">• Découpage FFmpeg Climax 16:9 HD + 9:16 Reels</text>
-  <text x="464" y="168" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#e2e8f0">• Whisper GPU + EasyOCR (FR/EN/AR) + Vision IA</text>
-  <text x="464" y="192" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#e2e8f0">• 100 % Privé (is_private=True · HTTP 404 public)</text>
-  <text x="464" y="220" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="13" fill="#38bdf8">⏱ 34s (72 Reels) · ~43s/vidéo Forensics GPU</text>
+  <rect x="424" y="58" width="386" height="188" rx="14" fill="#121a2d" stroke="#20BEFF" stroke-width="2"/>
+  <text x="440" y="88" font-family="Segoe UI, Arial, Helvetica, 'DejaVu Sans', sans-serif" font-weight="800" font-size="15.5" fill="#20BEFF">2. EXÉCUTION KAGGLE CLOUD PRIVÉ</text>
+  <text x="440" y="116" font-family="Segoe UI, Arial, Helvetica, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#e2e8f0">• 4 Workers CDN → ZIP_STORED (18,5 Go)</text>
+  <text x="440" y="140" font-family="Segoe UI, Arial, Helvetica, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#e2e8f0">• Découpage FFmpeg 16:9 HD + 9:16 Reels</text>
+  <text x="440" y="164" font-family="Segoe UI, Arial, Helvetica, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#e2e8f0">• Whisper GPU + EasyOCR (FR/EN/AR) + VLM</text>
+  <text x="440" y="188" font-family="Segoe UI, Arial, Helvetica, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#e2e8f0">• 100 % privé (is_private=True · HTTP 404)</text>
+  <text x="440" y="218" font-family="Segoe UI, Arial, Helvetica, 'DejaVu Sans', sans-serif" font-weight="700" font-size="12.5" fill="#38bdf8">⏱ 34s (72 Reels) · ~43s/vidéo GPU T4</text>
 
   <!-- Arrow 2 -->
-  <line x1="804" y1="152" x2="848" y2="152" stroke="#f59e0b" stroke-width="3"/>
-  <polygon points="848,145 862,152 848,159" fill="#f59e0b"/>
+  <line x1="816" y1="152" x2="844" y2="152" stroke="#f59e0b" stroke-width="3"/>
+  <polygon points="844,145 858,152 844,159" fill="#f59e0b"/>
 
   <!-- Step 3 -->
-  <rect x="869" y="62" width="297" height="180" rx="14" fill="#121a2d" stroke="#f59e0b" stroke-width="2"/>
-  <text x="889" y="92" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="16" fill="#fbbf24">3. LIVRABLES LOCAUX PROPRES</text>
-  <text x="889" y="120" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#e2e8f0">• Planches Forensiques UHD 3080×2940</text>
-  <text x="889" y="144" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#e2e8f0">• Studio HTML Interactif Frame-par-Frame</text>
-  <text x="889" y="168" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#e2e8f0">• Courbes Audio RMS × Mouvement (.png)</text>
-  <text x="889" y="192" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#e2e8f0">• Rapports JSON ADN, Palettes #HEX, Fonts</text>
-  <text x="889" y="220" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="13" fill="#fbbf24">✓ 0 fichier .MP4 ou .ZIP sur votre PC</text>
+  <rect x="852" y="58" width="318" height="188" rx="14" fill="#121a2d" stroke="#f59e0b" stroke-width="2"/>
+  <text x="868" y="88" font-family="Segoe UI, Arial, Helvetica, 'DejaVu Sans', sans-serif" font-weight="800" font-size="15" fill="#fbbf24">3. LIVRABLES LOCAUX PROPRES</text>
+  <text x="868" y="116" font-family="Segoe UI, Arial, Helvetica, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#e2e8f0">• Planches UHD 3080×2940 px</text>
+  <text x="868" y="140" font-family="Segoe UI, Arial, Helvetica, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#e2e8f0">• Studio HTML frame-par-frame</text>
+  <text x="868" y="164" font-family="Segoe UI, Arial, Helvetica, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#e2e8f0">• Courbes Audio RMS × Mouvement</text>
+  <text x="868" y="188" font-family="Segoe UI, Arial, Helvetica, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#e2e8f0">• JSON ADN, palettes #HEX, fonts</text>
+  <text x="868" y="218" font-family="Segoe UI, Arial, Helvetica, 'DejaVu Sans', sans-serif" font-weight="700" font-size="12.5" fill="#fbbf24">✓ 0 fichier .MP4/.ZIP local</text>
 </svg>

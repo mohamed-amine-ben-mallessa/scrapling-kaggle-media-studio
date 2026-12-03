@@ -9,7 +9,7 @@
 <img src="./assets/badges/kaggle_cloud.svg" alt="Kaggle Cloud CPU & GPU T4" height="24"/>
 <img src="./assets/badges/multimodal.svg" alt="Whisper + Qwen2.5-VL + EasyOCR" height="24"/>
 <img src="./assets/badges/zero_mp4.svg" alt="0 Local MP4" height="24"/>
-<img src="./assets/badges/tests_passing.svg" alt="Tests 4/4 PASS" height="24"/>
+<img src="./assets/badges/tests_passing.svg" alt="Tests 7/7 PASS" height="24"/>
 <img src="./assets/badges/license_mit.svg" alt="MIT License" height="24"/>
 
 <br/>

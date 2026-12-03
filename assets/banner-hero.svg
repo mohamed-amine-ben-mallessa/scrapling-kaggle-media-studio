@@ -15,29 +15,29 @@
   <circle cx="1060" cy="70" r="190" fill="#20BEFF" opacity="0.07"/>
   <circle cx="160" cy="290" r="170" fill="#ec4899" opacity="0.07"/>
 
-  <rect x="48" y="36" width="350" height="32" rx="16" fill="#13223b" stroke="#38bdf8" stroke-width="1.2"/>
-  <text x="223" y="57" text-anchor="middle" font-family="Segoe UI, Roboto, Arial, sans-serif" font-weight="700" font-size="13" fill="#38bdf8">OPEN-SOURCE VIDEO INTELLIGENCE &amp; CLOUD SUITE</text>
+  <rect x="48" y="36" width="420" height="32" rx="16" fill="#13223b" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="258" y="57" text-anchor="middle" font-family="Segoe UI, Roboto, Arial, Helvetica, 'DejaVu Sans', sans-serif" font-weight="700" font-size="12.5" fill="#38bdf8">OPEN-SOURCE VIDEO INTELLIGENCE &amp; CLOUD SUITE</text>
 
-  <text x="48" y="122" font-family="Segoe UI, Roboto, Arial, sans-serif" font-weight="900" font-size="50" fill="#f8fafc">Scrapling × Kaggle Media Studio</text>
+  <text x="48" y="122" font-family="Segoe UI, Roboto, Arial, Helvetica, 'DejaVu Sans', sans-serif" font-weight="900" font-size="50" fill="#f8fafc">Scrapling × Kaggle Media Studio</text>
   <rect x="48" y="138" width="540" height="5" rx="2.5" fill="url(#accentGrad)"/>
 
-  <text x="48" y="180" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="20" fill="#cbd5e1">Scraping furtif multi-sources (Instagram, IMDb, YouTube, AniList, Sakugabooru), archivage Cloud</text>
-  <text x="48" y="208" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="20" fill="#cbd5e1">massif sur Kaggle (0 Go local), découpage viral 16:9/9:16 &amp; Planches Forensiques IA UHD (3080 px).</text>
+  <text x="48" y="180" font-family="Segoe UI, Roboto, Arial, Helvetica, 'DejaVu Sans', sans-serif" font-size="20" fill="#cbd5e1">Scraping furtif multi-sources (Instagram, IMDb, YouTube, AniList, Sakugabooru), archivage Cloud</text>
+  <text x="48" y="208" font-family="Segoe UI, Roboto, Arial, Helvetica, 'DejaVu Sans', sans-serif" font-size="20" fill="#cbd5e1">massif sur Kaggle (0 Go local), découpage viral 16:9/9:16 &amp; Planches Forensiques IA UHD (3080 px).</text>
 
   <!-- 4 Stat Pills -->
-  <rect x="48" y="246" width="258" height="70" rx="14" fill="#121a2d" stroke="#20BEFF" stroke-width="1.5"/>
-  <text x="68" y="274" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="22" fill="#20BEFF">2 360+ Reels &amp; 92 Clips</text>
-  <text x="68" y="299" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#94a3b8">Testés en conditions réelles sur Kaggle</text>
+  <rect x="48" y="246" width="267" height="70" rx="14" fill="#121a2d" stroke="#20BEFF" stroke-width="1.5"/>
+  <text x="66" y="275" font-family="Segoe UI, Arial, Helvetica, 'DejaVu Sans', sans-serif" font-weight="800" font-size="19" fill="#20BEFF">2 360+ Reels</text>
+  <text x="66" y="299" font-family="Segoe UI, Arial, Helvetica, 'DejaVu Sans', sans-serif" font-size="12" fill="#94a3b8">92 clips HD · 16,06 Go</text>
 
-  <rect x="324" y="246" width="258" height="70" rx="14" fill="#121a2d" stroke="#10b981" stroke-width="1.5"/>
-  <text x="344" y="274" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="22" fill="#10b981">9 Sources Scrapées</text>
-  <text x="344" y="299" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#94a3b8">Scrapling TLS + Cloudflare Turnstile</text>
+  <rect x="327" y="246" width="267" height="70" rx="14" fill="#121a2d" stroke="#10b981" stroke-width="1.5"/>
+  <text x="345" y="275" font-family="Segoe UI, Arial, Helvetica, 'DejaVu Sans', sans-serif" font-weight="800" font-size="19" fill="#10b981">11 Sources Scrapées</text>
+  <text x="345" y="299" font-family="Segoe UI, Arial, Helvetica, 'DejaVu Sans', sans-serif" font-size="12" fill="#94a3b8">Scrapling TLS + Turnstile</text>
 
-  <rect x="600" y="246" width="268" height="70" rx="14" fill="#121a2d" stroke="#a855f7" stroke-width="1.5"/>
-  <text x="620" y="274" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="22" fill="#d8b4fe">UHD 3080×2940 px IA</text>
-  <text x="620" y="299" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#94a3b8">Whisper · EasyOCR · Qwen2.5-VL · Bokeh</text>
+  <rect x="606" y="246" width="267" height="70" rx="14" fill="#121a2d" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="624" y="275" font-family="Segoe UI, Arial, Helvetica, 'DejaVu Sans', sans-serif" font-weight="800" font-size="19" fill="#d8b4fe">UHD 3080×2940 px</text>
+  <text x="624" y="299" font-family="Segoe UI, Arial, Helvetica, 'DejaVu Sans', sans-serif" font-size="12" fill="#94a3b8">Whisper · EasyOCR · Qwen-VL</text>
 
-  <rect x="886" y="246" width="266" height="70" rx="14" fill="#121a2d" stroke="#f59e0b" stroke-width="1.5"/>
-  <text x="906" y="274" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="22" fill="#fbbf24">0 Fichier .MP4 Local</text>
-  <text x="906" y="299" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#94a3b8">Stockage &amp; GPU déportés sur Kaggle privé</text>
+  <rect x="885" y="246" width="267" height="70" rx="14" fill="#121a2d" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="903" y="275" font-family="Segoe UI, Arial, Helvetica, 'DejaVu Sans', sans-serif" font-weight="800" font-size="19" fill="#fbbf24">0 Fichier MP4</text>
+  <text x="903" y="299" font-family="Segoe UI, Arial, Helvetica, 'DejaVu Sans', sans-serif" font-size="12" fill="#94a3b8">GPU &amp; stockage Kaggle privé</text>
 </svg>
