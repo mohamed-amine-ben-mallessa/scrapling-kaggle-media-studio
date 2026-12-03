@@ -63,3 +63,45 @@ python3 OmniTrendScrapling/kaggle_omnitrend_cli.py deploy
 python3 OmniTrendScrapling/kaggle_omnitrend_cli.py status -w
 python3 OmniTrendScrapling/kaggle_omnitrend_cli.py reports
 ```
+
+---
+
+## Local FFmpeg mode (no Kaggle account)
+
+`local_clipper.py` reads any collector catalog (movies, anime, Sakuga, Shinobi), downloads the source, runs the **same** multimodal detector (`0.42 × motion + 0.24 × cut density + 0.34 × audio energy`) and exports `16:9` + `9:16` masters with FFmpeg. Downloaded sources are deleted unless `--keep-source` is set.
+
+```bash
+python3 OmniTrendScrapling/local_clipper.py --dry-run --limit 3
+python3 OmniTrendScrapling/local_clipper.py --limit 3 --top-k 2
+python3 OmniTrendScrapling/local_clipper.py --catalog my_catalog.json --no-vertical -o clips
+```
+
+FFmpeg comes from `PATH` or `imageio-ffmpeg` (`pip install "scrapling-kaggle-studio[media]"`). yt-dlp is only needed for YouTube sources.
+
+---
+
+## TikTok & X/Twitter connectors
+
+Both are key-free and read public payloads only. Outputs use the same lightweight catalog format as the other collectors.
+
+```bash
+# TikTok: oEmbed + hydrated page JSON (playCount, likes, comments, shares)
+python3 OmniTrendScrapling/tiktok_scout.py --urls https://www.tiktok.com/@user/video/7300000000000000000
+python3 OmniTrendScrapling/tiktok_scout.py --handle creator --limit 10
+
+# X: public syndication JSON (text, author, engagement, hashtags, media)
+python3 OmniTrendScrapling/x_scout.py --urls https://x.com/user/status/1800000000000000000
+python3 OmniTrendScrapling/x_scout.py --from-file tweet_urls.txt
+```
+
+---
+
+## Unified CLI
+
+```bash
+scrapling-studio omnitrend-scan --top-movies 5 --top-anime 3
+scrapling-studio omnitrend-kaggle deploy
+scrapling-studio omnitrend-local --limit 3
+scrapling-studio tiktok --urls https://www.tiktok.com/@user/video/7300000000000000000
+scrapling-studio x --ids 1800000000000000000
+```

@@ -66,3 +66,21 @@ python3 ReelForensics/kaggle_forensics_cli.py reports -o ReelForensics/output_v2
 python3 ReelForensics/kaggle_forensics_cli.py deploy --creators creator_1 creator_2 --cpu-only
 python3 ReelForensics/kaggle_forensics_cli.py status -w
 ```
+
+---
+
+## PDF Report Export
+
+`export_pdf.py` bundles every `3080 × 2940 px` board into a paginated A4 PDF with a cover page and footers. Pillow only — no extra dependency.
+
+```bash
+# Standalone
+python3 ReelForensics/export_pdf.py -i ReelForensics/output_v2 -o forensic_report.pdf
+python3 ReelForensics/export_pdf.py -i ReelForensics/output_v2 --title "Creator DNA — Batch 10"
+
+# Directly after downloading Kaggle reports
+python3 ReelForensics/kaggle_forensics_cli.py reports -o output_v2 --pdf report.pdf
+
+# Via the unified CLI
+scrapling-studio forensics-pdf -i ReelForensics/output_v2 -o report.pdf
+```

@@ -431,6 +431,14 @@ def cmd_reports(args: argparse.Namespace) -> None:
         heavy.unlink(missing_ok=True)
     print(f"[+] Planches UHD PNG, Studio HTML V2 & Rapports ADN JSON téléchargés dans {args.output_dir.resolve()} (0 .mp4 en local).")
 
+    if args.pdf:
+        from export_pdf import collect_boards, export_pdf
+
+        boards = collect_boards(args.output_dir)
+        target = args.pdf if isinstance(args.pdf, Path) else args.output_dir / "forensic_report.pdf"
+        export_pdf(boards, target, title="ReelForensics V2 — Forensic Report")
+        print(f"[+] Rapport PDF généré : {target.resolve()} ({len(boards)} planches)")
+
 
 def main() -> None:
     p = argparse.ArgumentParser(description="Orchestrateur Cloud Kaggle Privé pour ReelForensics V2 Studio.")
@@ -457,6 +465,14 @@ def main() -> None:
     p_rp = sub.add_parser("reports")
     p_rp.add_argument("-o", "--output-dir", type=Path, default=Path("output_v2"))
     p_rp.add_argument("--kernel", type=str, default=None)
+    p_rp.add_argument(
+        "--pdf",
+        type=Path,
+        nargs="?",
+        const=True,
+        default=False,
+        help="Also export the downloaded boards as a PDF (optional output path).",
+    )
 
     args = p.parse_args()
     if args.cmd == "deploy":

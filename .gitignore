@@ -39,3 +39,13 @@ __pycache__/
 venv/
 .cache/
 .local/
+
+# Packaging & local build artifacts
+dist/
+build/
+*.egg-info/
+.uv/
+
+# Local clipping & report outputs
+local_clips/
+forensic_report.pdf

@@ -6,3 +6,7 @@ matplotlib>=3.8.0
 numpy>=1.26.0
 arabic-reshaper>=3.0.0
 python-bidi>=0.4.2
+
+# Local FFmpeg fallback (no Kaggle account)
+imageio-ffmpeg>=0.5.1
+yt-dlp>=2024.8.6

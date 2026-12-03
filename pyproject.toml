@@ -1,0 +1,104 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scrapling-kaggle-studio"
+version = "1.0.0"
+description = "Stealth Scrapling collectors + Kaggle Cloud GPU pipelines for viral video climax detection, multimodal video forensics and 16:9/9:16 clip generation — zero local MP4."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Mohamed Amine Ben Mallessa" }]
+keywords = [
+  "scrapling",
+  "web-scraping",
+  "anti-bot",
+  "kaggle",
+  "video-forensics",
+  "whisper",
+  "easyocr",
+  "opencv",
+  "instagram-scraper",
+  "anime",
+  "ffmpeg",
+  "multimodal",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Internet :: WWW/HTTP",
+  "Topic :: Multimedia :: Video",
+  "Topic :: Scientific/Engineering :: Image Recognition",
+]
+
+dependencies = [
+  "scrapling[fetchers]>=0.2.99",
+  "kaggle>=1.6.17",
+  "opencv-python-headless<5",
+  "pillow>=10.3.0",
+  "matplotlib>=3.8.0",
+  "numpy>=1.26.0",
+  "arabic-reshaper>=0.3.0",
+  "python-bidi>=0.4.2",
+]
+
+[project.optional-dependencies]
+media = ["imageio-ffmpeg>=0.5.1", "yt-dlp>=2024.8.6"]
+dev = ["pytest>=8.0", "ruff>=0.5", "build>=1.2"]
+all = [
+  "imageio-ffmpeg>=0.5.1",
+  "yt-dlp>=2024.8.6",
+  "pytest>=8.0",
+  "ruff>=0.5",
+  "build>=1.2",
+]
+
+[project.scripts]
+scrapling-studio = "scrapling_studio.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/mohamed-amine-ben-mallessa/scrapling-kaggle-media-studio"
+Repository = "https://github.com/mohamed-amine-ben-mallessa/scrapling-kaggle-media-studio"
+Issues = "https://github.com/mohamed-amine-ben-mallessa/scrapling-kaggle-media-studio/issues"
+Changelog = "https://github.com/mohamed-amine-ben-mallessa/scrapling-kaggle-media-studio/releases"
+
+[tool.setuptools]
+packages = [
+  "scrapling_studio",
+  "scrapling_studio.modules",
+  "scrapling_studio.modules.instagrapling",
+  "scrapling_studio.modules.reelforensics",
+  "scrapling_studio.modules.omnitrendscrapling",
+  "scrapling_studio.modules.mangatrendscrapling",
+  "scrapling_studio.modules.shinobiscrapling",
+  "scrapling_studio.modules.tests",
+]
+
+[tool.setuptools.package-dir]
+"scrapling_studio.modules.instagrapling" = "Instagrapling"
+"scrapling_studio.modules.reelforensics" = "ReelForensics"
+"scrapling_studio.modules.omnitrendscrapling" = "OmniTrendScrapling"
+"scrapling_studio.modules.mangatrendscrapling" = "MangaTrendScrapling"
+"scrapling_studio.modules.shinobiscrapling" = "ShinobiScrapling"
+"scrapling_studio.modules.tests" = "tests"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["verify_suite.py", "test_*.py"]

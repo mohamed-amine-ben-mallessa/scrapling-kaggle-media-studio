@@ -9,7 +9,7 @@
 <img src="./assets/badges/kaggle_cloud.svg" alt="Kaggle Cloud CPU & GPU T4" height="24"/>
 <img src="./assets/badges/multimodal.svg" alt="Whisper + Qwen2.5-VL + EasyOCR" height="24"/>
 <img src="./assets/badges/zero_mp4.svg" alt="0 Local MP4" height="24"/>
-<img src="./assets/badges/tests_passing.svg" alt="Tests 4/4 PASS" height="24"/>
+<img src="./assets/badges/tests_passing.svg" alt="Tests 7/7 PASS" height="24"/>
 <img src="./assets/badges/license_mit.svg" alt="MIT License" height="24"/>
 
 <br/><br/>
@@ -36,7 +36,7 @@ Construire un pipeline d'analyse de vidéos virales (Reels Instagram, blockbuste
 **Scrapling × Kaggle Media Studio** résout ces trois défis en séparant chirurgicalement **l'indexation légère** (exécutée en quelques secondes via **Scrapling** avec usurpation TLS Chrome) et **le traitement vidéo lourd / GPU** (déporté automatiquement vers des **Notebooks Kaggle Cloud privés** via l'API officielle) :
 
 - **Zéro `.mp4` sur votre machine** : seuls des catalogues JSON/CSV légers (`~500 Ko` pour `2 360` Reels), des planches analytiques `.png` UHD et le studio interactif `.html` reviennent en local si vous les demandez.
-- **9 plateformes scrapées sans clé API payante** : Instagram, IMDb, YouTube, Dailymotion, AniList, MyAnimeList, Sakugabooru, TVMaze et AnimeFillerList.
+- **11 plateformes scrapées sans clé API payante** : Instagram, IMDb, YouTube, Dailymotion, AniList, MyAnimeList, Sakugabooru, TVMaze, AnimeFillerList, TikTok et X/Twitter.
 - **Testé en conditions réelles à grande échelle** : **`2 360` Reels indexés & archivés (`16,06 Go`)**, **`92` clips HD (`16:9` + `9:16`)** découpés au climax exact, et **planches forensiques UHD `3080 × 2940 px`** générées avec **`0` erreur**.
 
 ---
@@ -322,22 +322,28 @@ Tous les chronométrages ci-dessous ont été mesurés **de bout en bout (End-to
 
 ## Preuves de Tests & Audit de Sécurité
 
-Le dépôt intègre une suite de validation automatisée ([`tests/verify_suite.py`](./tests/verify_suite.py)) qui vérifie en moins de `2 secondes` :
-1. **La compilation Python stricte (`-W error`)** des `27` scripts répartis dans les 5 modules (zéro `SyntaxWarning`, zéro import cassé).
+Le dépôt intègre une suite de validation automatisée ([`tests/verify_suite.py`](./tests/verify_suite.py)) qui s'exécute en quelques secondes :
+1. **La compilation Python stricte (`-W error`)** de tous les scripts des 5 modules et du package d'installation.
 2. **Les parseurs d'URLs et d'identifiants `Instagrapling`** (Reels, Posts `/p/`, paramètres de tracking, `@handles`).
-3. **L'exécution complète à froid du moteur `ReelForensics V2`** : analyse cinématographique `DeepFrameInspector` (saillance, règle des tiers, bokeh, palette `#HEX`), façonnage typographique multilingue (`Français` + `Arabe RTL` + symboles Unicode) et génération effective d'une planche UHD `3080 × 2940 px` + Studio HTML5 interactif.
-4. **L'audit de sécurité et d'hygiène Git** : absence garantie de tout fichier `.mp4`/`.mkv`/`.zip`, protection de `.env` dans `.gitignore`, et scan anti-fuite de tokens `KGAT_`.
+3. **L'exécution complète à froid du moteur `ReelForensics V2`** : analyse cinématographique `DeepFrameInspector`, façonnage typographique multilingue et génération effective d'une planche UHD `3080 × 2940 px` + Studio HTML5.
+4. **L'export PDF** multi-pages (en-tête `%PDF-` valide).
+5. **Le clipper local et les connecteurs TikTok / X** (parseurs d'identifiants, sans réseau).
+6. **La résolution de la CLI unifiée** `scrapling-studio` (17 commandes).
+7. **L'audit de sécurité et d'hygiène Git** : zéro `.mp4`/`.mkv`/`.zip`, `.env` protégé, zéro fuite de token `KGAT_`.
 
 ### Sortie réelle de la suite de tests
 
 ```text
 $ python3 tests/verify_suite.py
 === SUITE DE VALIDATION OPEN-SOURCE : SCRAPLING × KAGGLE MEDIA STUDIO ===
-[PASS] 1/4 Compilation Python stricte (-W error) ........... 27 fichiers validés
-[PASS] 2/4 Parseurs Instagrapling (Reels, Posts, @Handles) .. OK
-[PASS] 3/4 Pipeline ReelForensics V2 (UHD 3080x2940 + HTML) .. OK
-[PASS] 4/4 Audit Sécurité Git (0 MP4, 0 Secret, 19 Assets) . OK
-=== TOUS LES TESTS SONT PASSÉS EN 1.94s ===
+[PASS] 1/7 Compilation Python stricte (-W error) ........... 36 fichiers validés
+[PASS] 2/7 Parseurs Instagrapling (Reels, Posts, @Handles) .. OK
+[PASS] 3/7 Pipeline ReelForensics V2 (UHD 3080x2940 + HTML) .. OK
+[PASS] 4/7 Export PDF des planches forensiques ............. 2 pages PDF OK
+[PASS] 5/7 Clipper local + connecteurs TikTok / X .......... OK
+[PASS] 6/7 CLI unifiée 'scrapling-studio' .................. 17 commandes résolues
+[PASS] 7/7 Audit Sécurité Git (0 MP4, 0 Secret, 21 Assets) . OK
+=== TOUS LES TESTS SONT PASSÉS EN 1.79s ===
 ```
 
 ### Garanties de confidentialité Cloud vérifiées
@@ -354,7 +360,12 @@ $ python3 tests/verify_suite.py
 git clone https://github.com/mohamed-amine-ben-mallessa/scrapling-kaggle-media-studio.git
 cd scrapling-kaggle-media-studio
 
+# Recommandé : installation reproductible (uv.lock versionné)
+uv sync --extra media
+
+# Ou avec pip
 pip install -r requirements.txt
+pip install -e ".[media]"
 scrapling install
 ```
 
@@ -397,6 +408,57 @@ python3 ShinobiScrapling/kaggle_shinobi_cli.py status -w
 
 ---
 
+## CLI Unifiée, Mode Local & Extras
+
+### Une seule commande
+
+```bash
+pip install -e .            # ou : uv sync
+scrapling-studio list       # 17 commandes
+scrapling-studio verify     # suite de tests + audit sécurité
+```
+
+| Groupe | Commandes | Rôle |
+| :--- | :--- | :--- |
+| Instagram | `instagram-index`, `instagram-reel`, `instagram-batch`, `instagram-kaggle` | Indexation locale puis archivage Kaggle |
+| Forensics | `forensics-kaggle`, `forensics-pdf` | Analyse UHD sur Kaggle, export PDF |
+| OmniTrend | `omnitrend-scan`, `omnitrend-kaggle`, `omnitrend-local`, `tiktok`, `x` | Découverte, découpe Kaggle/locale, TikTok et X |
+| MangaTrend | `mangatrend-scan`, `mangatrend-kaggle` | Radar mangas et découpe sakuga |
+| Shinobi | `shinobi-rank`, `shinobi-kaggle`, `shinobi-publish` | Classement, découpe cloud, publication dataset |
+
+### Découpe locale sans compte Kaggle
+
+`OmniTrendScrapling/local_clipper.py` applique le même détecteur multimodal (`0,42 × mouvement + 0,24 × coupes + 0,34 × audio`) et exporte les masters `16:9` + `9:16` avec FFmpeg. Les sources téléchargées sont supprimées sauf avec `--keep-source`.
+
+```bash
+python3 OmniTrendScrapling/local_clipper.py --dry-run --limit 3
+python3 OmniTrendScrapling/local_clipper.py --limit 3 --top-k 2
+```
+
+### Rapports PDF
+
+```bash
+python3 ReelForensics/export_pdf.py -i ReelForensics/output_v2 -o forensic_report.pdf
+python3 ReelForensics/kaggle_forensics_cli.py reports -o output_v2 --pdf report.pdf
+```
+
+### Connecteurs TikTok & X
+
+```bash
+python3 OmniTrendScrapling/tiktok_scout.py --urls https://www.tiktok.com/@user/video/7300000000000000000
+python3 OmniTrendScrapling/x_scout.py --ids 1800000000000000000
+```
+
+### Publication du dataset Kaggle
+
+```bash
+python3 ShinobiScrapling/publish_dataset.py --dry-run
+python3 ShinobiScrapling/publish_dataset.py             # public
+python3 ShinobiScrapling/publish_dataset.py --private   # privé
+```
+
+---
+
 ## Structure du Monorepo
 
 ```text
@@ -405,21 +467,25 @@ python3 ShinobiScrapling/kaggle_shinobi_cli.py status -w
 │   ├── banner-hero.svg             # Bannière vectorielle du projet
 │   ├── architecture-flow.svg       # Schéma d'architecture Scrapling -> Kaggle Cloud
 │   ├── badges/                     # Badges SVG vectoriels autonomes
-│   ├── logos/                      # Logos SVG des 9 plateformes scrapées & moteurs IA
+│   ├── logos/                      # Logos SVG des 11 plateformes scrapées & moteurs IA
 │   ├── boards/                     # 7 Planches Forensiques UHD (3080x2940 .png)
 │   └── charts/                     # 6 Panoramas & Courbes de détection de climax (.png)
+├── scrapling_studio/               # Package installable : CLI unifiée `scrapling-studio`
 ├── Instagrapling/                  # Module 1 : Indexeur Instagram GraphQL & Archiveur Kaggle 4-workers
-├── ReelForensics/                  # Module 2 : Analyseur Multimodal V2 (Whisper, EasyOCR, OpenCV, VLM)
-├── OmniTrendScrapling/             # Module 3 : Chasseur Viral IMDb / AniList / YouTube & Clipper 16:9 + 9:16
+├── ReelForensics/                  # Module 2 : Analyseur Multimodal V2 + export_pdf.py
+├── OmniTrendScrapling/             # Module 3 : Chasseur IMDb / AniList / YouTube / TikTok / X + local_clipper.py
 ├── MangaTrendScrapling/            # Module 4 : Radar Live Multi-Mangas & Détecteur de Climax Sakuga
-├── ShinobiScrapling/               # Module 5 : Classement des 1 013 épisodes Naruto & Découpeur Cloud
+├── ShinobiScrapling/               # Module 5 : Classement 1 013 épisodes, découpeur cloud & publication dataset
 ├── tests/
-│   └── verify_suite.py             # Suite de tests unitaires, rendu UHD & audit de sécurité Git
+│   └── verify_suite.py             # Validation 7 étapes : compile, parseurs, UHD, PDF, connecteurs, CLI, audit Git
+├── .github/                        # Workflow CI, templates issues/PR
 ├── .env.example                    # Modèle de configuration pour KAGGLE_API_TOKEN
 ├── .gitignore                      # Protection stricte (.env, *.mp4, *.zip, downloads/)
 ├── CONTRIBUTING.md                 # Guide de contribution Open-Source
 ├── LICENSE                         # Licence MIT
-└── requirements.txt                # Dépendances Python unifiées
+├── pyproject.toml                  # Packaging, console script, configuration ruff/pytest
+├── requirements.txt                # Dépendances Python unifiées (fallback pip)
+└── uv.lock                         # Lockfile reproductible
 ```
 
 ---

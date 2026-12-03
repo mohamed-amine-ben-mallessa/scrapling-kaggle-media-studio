@@ -179,6 +179,50 @@ def test_reelforensics_v2_uhd_pipeline() -> tuple[int, int]:
     return im_sz
 
 
+def test_export_pdf() -> int:
+    sys.path.insert(0, str(REPO_ROOT / "ReelForensics"))
+    from export_pdf import export_pdf
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        boards = []
+        for index in range(2):
+            board = Image.new("RGB", (640, 600), (30 + index * 20, 40, 60))
+            path = tmp_dir / f"board_{index + 1:02d}.png"
+            board.save(path)
+            boards.append(path)
+        out_pdf = tmp_dir / "report.pdf"
+        export_pdf(boards, out_pdf, title="Test Forensic Report")
+        assert out_pdf.read_bytes()[:5] == b"%PDF-", "Invalid PDF header"
+        assert out_pdf.stat().st_size > 5000, "PDF too small"
+    return len(boards)
+
+
+def test_local_clipper_and_connectors() -> None:
+    sys.path.insert(0, str(REPO_ROOT / "OmniTrendScrapling"))
+    import local_clipper
+    import tiktok_scout
+    import x_scout
+
+    assert local_clipper.has_playable_source({"page_url": "https://www.youtube.com/watch?v=abc"})
+    assert not local_clipper.has_playable_source({"title": "no source"})
+    assert local_clipper.item_label({"movie_title": "The Odyssey"}, 1) == "the_odyssey"
+    assert tiktok_scout.extract_video_id("https://www.tiktok.com/@user/video/7300000000000000000") == "7300000000000000000"
+    assert x_scout.normalize_target("https://x.com/user/status/1800000000000000000") == "1800000000000000000"
+    assert x_scout.normalize_target("1800000000000000000") == "1800000000000000000"
+
+
+def test_unified_cli() -> int:
+    root = str(REPO_ROOT)
+    if root not in sys.path:
+        sys.path.insert(0, root)
+    from scrapling_studio.cli import COMMANDS, resolve_script
+
+    for name, (module, script, _) in COMMANDS.items():
+        assert resolve_script(module, script).is_file(), f"Unresolved command: {name}"
+    return len(COMMANDS)
+
+
 def test_repo_hygiene_and_security() -> int:
     heavy = [
         p for p in REPO_ROOT.rglob("*")
@@ -212,13 +256,19 @@ def main() -> None:
     t0 = time.perf_counter()
     print("=== SUITE DE VALIDATION OPEN-SOURCE : SCRAPLING × KAGGLE MEDIA STUDIO ===")
     n_py = test_strict_compilation()
-    print(f"[PASS] 1/4 Compilation Python stricte (-W error) ........... {n_py} fichiers validés")
+    print(f"[PASS] 1/7 Compilation Python stricte (-W error) ........... {n_py} fichiers validés")
     test_instagrapling_parsers()
-    print("[PASS] 2/4 Parseurs Instagrapling (Reels, Posts, @Handles) .. OK")
+    print("[PASS] 2/7 Parseurs Instagrapling (Reels, Posts, @Handles) .. OK")
     w_px, h_px = test_reelforensics_v2_uhd_pipeline()
-    print(f"[PASS] 3/4 Pipeline ReelForensics V2 (UHD {w_px}x{h_px} + HTML) .. OK")
+    print(f"[PASS] 3/7 Pipeline ReelForensics V2 (UHD {w_px}x{h_px} + HTML) .. OK")
+    n_pdf = test_export_pdf()
+    print(f"[PASS] 4/7 Export PDF des planches forensiques ............. {n_pdf} pages PDF OK")
+    test_local_clipper_and_connectors()
+    print("[PASS] 5/7 Clipper local + connecteurs TikTok / X .......... OK")
+    n_cmd = test_unified_cli()
+    print(f"[PASS] 6/7 CLI unifiée 'scrapling-studio' .................. {n_cmd} commandes résolues")
     n_assets = test_repo_hygiene_and_security()
-    print(f"[PASS] 4/4 Audit Sécurité Git (0 MP4, 0 Secret, {n_assets} Assets) . OK")
+    print(f"[PASS] 7/7 Audit Sécurité Git (0 MP4, 0 Secret, {n_assets} Assets) . OK")
     print(f"=== TOUS LES TESTS SONT PASSÉS EN {time.perf_counter() - t0:.2f}s ===")
 
 

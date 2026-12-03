@@ -17,8 +17,23 @@ Thanks for your interest in the project! *Pull Requests*, *Issues* and new **Scr
 1. Create a dedicated extractor in the relevant module (or a new module folder).
 2. Reuse the existing `FetcherSession` / `StealthySession` pattern — do not introduce `requests`, `httpx` or Selenium.
 3. Keep the output schema consistent: a lightweight `catalog.json` + `catalog.csv`.
-4. Add at least one parser test in `tests/verify_suite.py`.
+4. Add at least one parser test in `tests/verify_suite.py` and register the script in `scrapling_studio/cli.py`.
 5. Document the connector in the module `README.md` (English) and in the root source table.
+
+## Packaging rules
+
+- New runnable scripts must be reachable through the unified CLI: add an entry to `COMMANDS` in `scrapling_studio/cli.py`.
+- Keep `pyproject.toml` dependencies in sync with `requirements.txt`, then refresh the lockfile:
+
+  ```bash
+  uv lock
+  ```
+
+- Build and smoke-test the wheel before submitting:
+
+  ```bash
+  pip wheel . --no-deps -w dist
+  ```
 
 ## Commit convention
 

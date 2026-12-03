@@ -1,0 +1,1 @@
+"""Test package (lets the validation suite ship inside the wheel)."""

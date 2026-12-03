@@ -62,3 +62,20 @@ python3 ShinobiScrapling/shinobi_pipeline.py --rank-only
 python3 ShinobiScrapling/kaggle_shinobi_cli.py deploy
 python3 ShinobiScrapling/kaggle_shinobi_cli.py status -w
 ```
+
+---
+
+## Publish the Dataset on Kaggle
+
+`publish_dataset.py` stages the multi-source compilation (episodes, rankings, Sakuga moments) with proper metadata, license and description, then creates or versions a **public** Kaggle Dataset (no video, no personal data).
+
+```bash
+python3 ShinobiScrapling/publish_dataset.py --dry-run   # staging + metadata only
+python3 ShinobiScrapling/publish_dataset.py             # public dataset
+python3 ShinobiScrapling/publish_dataset.py --private   # private copy
+python3 ShinobiScrapling/publish_dataset.py --slug my-ranking --title "My Ranking"
+```
+
+Output: `https://www.kaggle.com/datasets/<username>/naruto-1013-episodes-multisource-ranking`
+
+The unified CLI exposes it as `scrapling-studio shinobi-publish`.
