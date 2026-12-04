@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "scrapling-kaggle-studio"
-version = "1.0.0"
+version = "1.1.0"
 description = "Stealth Scrapling collectors + Kaggle Cloud GPU pipelines for viral video climax detection, multimodal video forensics and 16:9/9:16 clip generation — zero local MP4."
 readme = "README.md"
 requires-python = ">=3.11"
