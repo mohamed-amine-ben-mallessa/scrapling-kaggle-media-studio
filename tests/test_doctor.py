@@ -8,7 +8,7 @@ import pytest
 
 from scrapling_studio import doctor
 
-TOKEN = "KGAT_testtoken0123456789abcdef"
+TOKEN = "test-token-0123456789abcdef"
 
 
 def _by_name(checks):

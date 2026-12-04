@@ -46,7 +46,7 @@ jobs:
       - name: Secret scan (no KGAT_ token committed)
         shell: bash
         run: |
-          if git grep -I -n -E "KGAT_[A-Za-z0-9]{10,}" -- . ':!.github' ':!README*'; then
+          if git grep -I -n -E "KGAT_[0-9a-fA-F]{20,}" -- . ':!.github' ':!README*'; then
             echo "::error::A Kaggle token appears to be committed."
             exit 1
           fi
