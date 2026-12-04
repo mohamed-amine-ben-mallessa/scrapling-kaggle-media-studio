@@ -56,10 +56,9 @@ code, pre, .path { font-family: var(--mono); }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); }
 .brand:hover { text-decoration: none; }
 .brand-mark {
-  display: grid; place-items: center;
+  display: block;
   width: 32px; height: 32px; border-radius: 9px;
-  background: linear-gradient(135deg, var(--cyan), var(--violet) 55%, var(--amber));
-  color: #07101d; font-weight: 900; font-size: 18px;
+  object-fit: contain;
 }
 .brand-text { font-weight: 800; letter-spacing: .2px; font-size: 17px; }
 .brand-text em { color: var(--cyan); font-style: normal; }

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/banner-hero.svg?v=2" alt="Scrapling × Kaggle Cloud Media Intelligence & Multimodal Video Forensics Studio" width="100%"/>
+<img src="./assets/logo.svg" alt="Scrapling Studio — stealth collection, Kaggle Cloud GPU, UHD video forensics" width="760"/>
 
 <br/>
 
@@ -501,6 +501,8 @@ python3 ShinobiScrapling/publish_dataset.py --private   # privé
 ```text
 .
 ├── assets/
+│   ├── logo.svg / logo-mark.svg    # Identité typographique (voir assets/LOGO.md)
+│   ├── social-preview.png          # Carte sociale 1280x640
 │   ├── banner-hero.svg             # Bannière vectorielle du projet
 │   ├── architecture-flow.svg       # Schéma d'architecture Scrapling -> Kaggle Cloud
 │   ├── badges/                     # Badges SVG vectoriels autonomes
