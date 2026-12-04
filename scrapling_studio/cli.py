@@ -45,9 +45,10 @@ COMMANDS: Dict[str, Tuple[str, str, str]] = {
     "verify": ("tests", "verify_suite.py", "Run the full validation suite + security audit"),
 }
 
-# Commands handled in-process (no module script to resolve), alias -> one-line help.
-DIRECT_COMMANDS: Dict[str, str] = {
-    "doctor": "Check environment, credentials and tooling",
+# Commands handled in-process: alias -> (module, function, one-line help).
+DIRECT_COMMANDS: Dict[str, Tuple[str, str, str]] = {
+    "doctor": ("scrapling_studio.doctor", "main", "Check environment, credentials and tooling"),
+    "serve": ("scrapling_studio.web.app", "main", "Browse runs, UHD boards and reports in a local web UI"),
 }
 
 ENV_ALIASES = {
@@ -94,9 +95,9 @@ def print_help(stream=sys.stdout) -> None:
         _, _, summary = COMMANDS[name]
         print(f"  {name.ljust(width)}  {summary}", file=stream)
     direct_width = max(len(name) for name in DIRECT_COMMANDS)
-    print("\nDiagnostics:", file=stream)
+    print("\nDiagnostics & UI:", file=stream)
     for name in sorted(DIRECT_COMMANDS):
-        print(f"  {name.ljust(direct_width)}  {DIRECT_COMMANDS[name]}", file=stream)
+        print(f"  {name.ljust(direct_width)}  {DIRECT_COMMANDS[name][2]}", file=stream)
     print("\nAliases: " + ", ".join(f"{k} -> {v}" for k, v in sorted(ENV_ALIASES.items())), file=stream)
     print("\nRun 'scrapling-studio <command> --help' for the original CLI help.", file=stream)
 
@@ -113,9 +114,16 @@ def main(argv: Optional[List[str]] = None) -> int:
     command = args.pop(0)
     command = ENV_ALIASES.get(command, command)
     if command in DIRECT_COMMANDS:
-        from scrapling_studio.doctor import main as doctor_main
+        import importlib
 
-        return doctor_main(args)
+        module_name, func_name, _ = DIRECT_COMMANDS[command]
+        try:
+            module = importlib.import_module(module_name)
+        except ModuleNotFoundError as exc:
+            if module_name.startswith("scrapling_studio.web"):
+                sys.exit('[!] Web UI dependencies missing: pip install "scrapling-kaggle-studio[web]"')
+            raise exc
+        return int(getattr(module, func_name)(args) or 0)
 
     entry = COMMANDS.get(command)
     if entry is None:

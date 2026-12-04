@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Scrapling Studio{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/htmx.min.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark">S</span>
+      <span class="brand-text">Scrapling <em>Studio</em></span>
+    </a>
+    <nav class="nav">
+      <a href="/">Runs</a>
+      <a href="/doctor">Doctor</a>
+      <a href="/api/runs">API</a>
+    </nav>
+    <span class="version">v{{ version }}</span>
+  </header>
+
+  <main class="page">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    Local-only dashboard · no telemetry · files served from your disk
+  </footer>
+</body>
+</html>

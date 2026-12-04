@@ -333,14 +333,14 @@ Le dépôt intègre une suite de validation automatisée ([`tests/verify_suite.p
 6. **La résolution de la CLI unifiée** `scrapling-studio` (17 commandes).
 7. **L'audit de sécurité et d'hygiène Git** : zéro `.mp4`/`.mkv`/`.zip`, `.env` protégé, zéro fuite de token `KGAT_`.
 
-En complément, `pytest tests` exécute **42 tests unitaires** sur la couche Kaggle partagée, la logique de retry/rate-limit, le logging structuré et les sondes `doctor` — entièrement hors-ligne, en moins de 10 secondes.
+En complément, `pytest tests` exécute **51 tests unitaires** sur la couche Kaggle partagée, la logique de retry/rate-limit, le logging structuré et les sondes `doctor` — entièrement hors-ligne, en moins de 10 secondes.
 
 ### Sortie réelle de la suite de tests
 
 ```text
 $ python3 tests/verify_suite.py
 === SUITE DE VALIDATION OPEN-SOURCE : SCRAPLING × KAGGLE MEDIA STUDIO ===
-[PASS] 1/7 Compilation Python stricte (-W error) ........... 43 fichiers validés
+[PASS] 1/7 Compilation Python stricte (-W error) ........... 47 fichiers validés
 [PASS] 2/7 Parseurs Instagrapling (Reels, Posts, @Handles) .. OK
 [PASS] 3/7 Pipeline ReelForensics V2 (UHD 3080x2940 + HTML) .. OK
 [PASS] 4/7 Export PDF des planches forensiques ............. 2 pages PDF OK
@@ -418,7 +418,7 @@ python3 ShinobiScrapling/kaggle_shinobi_cli.py status -w
 
 ```bash
 pip install -e .            # ou : uv sync
-scrapling-studio list       # 17 commandes pipeline + doctor
+scrapling-studio list       # 17 commandes pipeline + doctor + serve
 scrapling-studio verify     # suite de tests + audit sécurité
 ```
 
@@ -430,6 +430,7 @@ scrapling-studio verify     # suite de tests + audit sécurité
 | MangaTrend | `mangatrend-scan`, `mangatrend-kaggle` | Radar mangas et découpe sakuga |
 | Shinobi | `shinobi-rank`, `shinobi-kaggle`, `shinobi-publish` | Classement, découpe cloud, publication dataset |
 | Diagnostic | `doctor` | Vérification de l'environnement, des identifiants et de l'outillage |
+| Interface web | `serve` | Dashboard local FastAPI + HTMX des runs, planches et rapports |
 
 ### Docteur (`doctor`)
 
@@ -443,6 +444,24 @@ scrapling-studio doctor --strict   # les avertissements deviennent bloquants (co
 ```
 
 Le code de sortie vaut `0` si aucun contrôle n'échoue, `1` sinon (`--strict` échoue aussi sur les avertissements).
+
+### Interface web
+
+`scrapling-studio serve` lance un **dashboard local FastAPI + HTMX**. HTMX est embarqué (aucun build, aucune requête externe) et rien ne quitte la machine.
+
+- Grille de vignettes de tous les runs trouvés dans `assets/`, `ReelForensics/output*`, `local_clips/` — ou tout `--root` ajouté.
+- Planches UHD, courbes, PDF et studios HTML servis en pleine résolution depuis le disque.
+- Panneau `doctor` avec relance et mode en ligne optionnel.
+- Deux actions fixes, limitées au loopback : suite de validation et dry-run du clipper.
+- API JSON sur `/api/runs`.
+
+```bash
+pip install -e ".[web]"        # ou : uv sync --extra web
+scrapling-studio serve --open  # http://127.0.0.1:8000
+scrapling-studio serve --port 9000 --root D:\runs\batch10
+```
+
+<img src="./assets/webui.png" alt="Interface web locale Scrapling Studio" width="100%"/>
 
 ### Découpe locale sans compte Kaggle
 

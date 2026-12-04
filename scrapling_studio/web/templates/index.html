@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Runs — Scrapling Studio{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">Local media intelligence</p>
+    <h1>Pipeline outputs, one page.</h1>
+    <p class="lede">
+      UHD forensic boards, climax curves, PDF reports and HTML studios found on this machine.
+      Nothing is uploaded, nothing is scanned outside the configured roots.
+    </p>
+  </div>
+  <dl class="stats">
+    <div><dt>Runs</dt><dd>{{ stats.runs }}</dd></div>
+    <div><dt>Boards</dt><dd>{{ stats.boards }}</dd></div>
+    <div><dt>Charts</dt><dd>{{ stats.charts }}</dd></div>
+    <div><dt>On disk</dt><dd>{{ stats.size }}</dd></div>
+  </dl>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>Quick actions</h2>
+    <span class="hint">Fixed commands, loopback only</span>
+  </div>
+  <div class="actions">
+    <button class="btn" hx-post="/actions/verify" hx-target="#action-output" hx-swap="innerHTML">
+      Run validation suite
+    </button>
+    <button class="btn btn-ghost" hx-post="/actions/dry-run" hx-target="#action-output" hx-swap="innerHTML">
+      Clipper dry-run
+    </button>
+    <span id="action-spin" class="htmx-indicator spinner">Running…</span>
+  </div>
+  <div id="action-output"></div>
+</section>
+
+<section class="runs">
+  <div class="panel-head">
+    <h2>Discovered runs</h2>
+    <span class="hint">roots: {% for root in roots %}<code>{{ root }}</code>{% if not loop.last %} · {% endif %}{% endfor %}</span>
+  </div>
+
+  {% if runs %}
+  <div class="grid">
+    {% for run in runs %}
+    <article class="card">
+      <a class="card-preview" href="/runs/{{ run.id }}">
+        {% if run.preview %}
+        <img src="/media/{{ run.id }}/{{ run.preview.name }}?w=560" alt="{{ run.preview.name }}" loading="lazy">
+        {% else %}
+        <div class="placeholder">no preview</div>
+        {% endif %}
+      </a>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="tag tag-{{ run.kind }}">{{ run.kind }}</span>
+          <span class="muted">{{ run.size_bytes | human_size }}</span>
+        </div>
+        <h3><a href="/runs/{{ run.id }}">{{ run.title }}</a></h3>
+        <p class="path" title="{{ run.path }}">{{ run.path }}</p>
+        <p class="counts">
+          {{ run.boards | length }} boards · {{ run.charts | length }} charts · {{ run.reports | length }} reports
+        </p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty">
+    <p>No run found in the configured roots.</p>
+    <p class="muted">Generate a board or launch the UI with <code>--root /path/to/output</code>.</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

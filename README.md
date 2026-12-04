@@ -383,14 +383,14 @@ The repository ships an automated validation suite ([`tests/verify_suite.py`](./
 6. **Unified CLI resolution**: all `scrapling-studio` commands map to existing scripts.
 7. **Git security & hygiene audit**: guaranteed absence of any `.mp4`/`.mkv`/`.zip` file, `.env` protection in `.gitignore`, and anti-leak scan for `KGAT_` tokens.
 
-On top of this smoke suite, `pytest tests` runs **42 unit tests** covering the shared Kaggle layer, HTTP retry/rate-limit logic, structured logging and the `doctor` probes — all offline, in under 10 seconds.
+On top of this smoke suite, `pytest tests` runs **51 unit tests** covering the shared Kaggle layer, HTTP retry/rate-limit logic, structured logging and the `doctor` probes — all offline, in under 10 seconds.
 
 ### Actual test suite output
 
 ```text
 $ python3 tests/verify_suite.py
 === OPEN-SOURCE VALIDATION SUITE: SCRAPLING × KAGGLE MEDIA STUDIO ===
-[PASS] 1/7 Strict Python compilation (-W error) ........... 43 files validated
+[PASS] 1/7 Strict Python compilation (-W error) ........... 47 files validated
 [PASS] 2/7 Instagrapling parsers (Reels, Posts, @Handles) .. OK
 [PASS] 3/7 ReelForensics V2 pipeline (UHD 3080x2940 + HTML) .. OK
 [PASS] 4/7 PDF export of forensic boards ................... 2 PDF pages OK
@@ -478,7 +478,7 @@ Every module is also exposed through a single console script, so you no longer n
 
 ```bash
 pip install -e .            # or: uv sync
-scrapling-studio list       # 17 pipeline commands + doctor
+scrapling-studio list       # 17 pipeline commands + doctor + serve
 scrapling-studio verify     # full test suite + security audit
 ```
 
@@ -490,6 +490,7 @@ scrapling-studio verify     # full test suite + security audit
 | MangaTrend | `mangatrend-scan`, `mangatrend-kaggle` | Trending manga radar and sakuga climax cutting |
 | Shinobi | `shinobi-rank`, `shinobi-kaggle`, `shinobi-publish` | 1,013-episode ranking, cloud cutting, dataset publication |
 | Diagnostics | `doctor` | Environment, credentials and tooling health check |
+| Web UI | `serve` | Local FastAPI + HTMX dashboard for runs, boards and reports |
 
 Example:
 
@@ -512,6 +513,24 @@ scrapling-studio doctor --strict   # warnings become failures (exit code 1)
 ```
 
 Exit code is `0` when no check fails and `1` otherwise (`--strict` also fails on warnings).
+
+### Web UI
+
+`scrapling-studio serve` starts a local **FastAPI + HTMX** dashboard. HTMX is vendored (no build step, no external request) and nothing leaves the machine.
+
+- Thumbnail grid of every run found under `assets/`, `ReelForensics/output*`, `local_clips/` — or any `--root` you add.
+- Full-resolution UHD boards, climax charts, PDF exports and HTML studios served straight from disk.
+- `doctor` panel with re-run and optional online mode.
+- Two fixed, loopback-only actions: the validation suite and the clipper dry-run.
+- JSON API at `/api/runs` for scripting.
+
+```bash
+pip install -e ".[web]"        # or: uv sync --extra web
+scrapling-studio serve --open  # http://127.0.0.1:8000
+scrapling-studio serve --port 9000 --root D:\runs\batch10
+```
+
+<img src="./assets/webui.png" alt="Scrapling Studio local web UI" width="100%"/>
 
 ### Local FFmpeg fallback (no Kaggle account)
 
@@ -598,7 +617,7 @@ python3 ShinobiScrapling/publish_dataset.py --private   # private copy
 - [x] Add TikTok & X/Twitter connectors — `tiktok_scout.py`, `x_scout.py`
 - [x] Publish the 1,013-episode ranking as a Kaggle public dataset — `shinobi-publish`
 - [ ] Native async connectors (asyncio) for 10× faster batch indexing
-- [ ] Web UI (FastAPI + HTMX) to browse catalogs and boards
+- [x] Web UI (FastAPI + HTMX) to browse catalogs and boards — `scrapling-studio serve`
 - [ ] PyPI release (`pip install scrapling-kaggle-studio` from the index)
 
 ---

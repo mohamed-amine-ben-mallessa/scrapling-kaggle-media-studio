@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}{{ run.title }} — Scrapling Studio{% endblock %}
+{% block content %}
+<section class="hero run-hero">
+  <div>
+    <p class="eyebrow"><a href="/">← All runs</a> · <span class="tag tag-{{ run.kind }}">{{ run.kind }}</span></p>
+    <h1>{{ run.title }}</h1>
+    <p class="path">{{ run.path }}</p>
+    <p class="lede">
+      {{ run.boards | length }} forensic boards · {{ run.charts | length }} charts · {{ run.reports | length }} reports
+      · {{ run.size_bytes | human_size }}
+    </p>
+  </div>
+</section>
+
+{% if run.boards %}
+<section class="panel">
+  <div class="panel-head"><h2>Forensic boards</h2><span class="hint">click to open full resolution</span></div>
+  <div class="board-grid">
+    {% for board in run.boards %}
+    <figure class="board">
+      <a href="/media/{{ run.id }}/{{ board.name }}" target="_blank" rel="noopener">
+        <img src="/media/{{ run.id }}/{{ board.name }}?w=720" alt="{{ board.name }}" loading="lazy">
+      </a>
+      <figcaption>{{ board.name }}</figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if run.charts %}
+<section class="panel">
+  <div class="panel-head"><h2>Climax charts</h2></div>
+  <div class="board-grid">
+    {% for chart in run.charts %}
+    <figure class="board">
+      <a href="/media/{{ run.id }}/{{ chart.name }}" target="_blank" rel="noopener">
+        <img src="/media/{{ run.id }}/{{ chart.name }}?w=720" alt="{{ chart.name }}" loading="lazy">
+      </a>
+      <figcaption>{{ chart.name }}</figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if run.reports %}
+<section class="panel">
+  <div class="panel-head"><h2>Reports</h2><span class="hint">PDF · HTML studio · JSON</span></div>
+  <ul class="reports">
+    {% for report in run.reports %}
+    <li>
+      <a href="/reports/{{ run.id }}/{{ report.name }}">{{ report.name }}</a>
+      <span class="kind">{{ report.suffix | lower }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

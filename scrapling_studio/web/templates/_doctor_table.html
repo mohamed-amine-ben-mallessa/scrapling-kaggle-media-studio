@@ -1,0 +1,23 @@
+<div class="summary">
+  <span class="pill pill-ok">{{ summary.ok }} ok</span>
+  <span class="pill pill-warn">{{ summary.warn }} warn</span>
+  <span class="pill pill-fail">{{ summary.fail }} fail</span>
+  {% if online %}<span class="pill">online</span>{% endif %}
+  {% if strict %}<span class="pill">strict</span>{% endif %}
+</div>
+
+<table class="checks">
+  <thead>
+    <tr><th>Check</th><th>Status</th><th>Detail</th><th>Fix</th></tr>
+  </thead>
+  <tbody>
+    {% for check in checks %}
+    <tr class="row-{{ check.status }}">
+      <td><code>{{ check.name }}</code></td>
+      <td><span class="status status-{{ check.status }}">{{ check.status | upper }}</span></td>
+      <td>{{ check.detail }}</td>
+      <td class="hint">{{ check.hint }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>

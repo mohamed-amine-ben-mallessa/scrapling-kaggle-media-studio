@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Doctor — Scrapling Studio{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">Environment audit</p>
+    <h1>Doctor</h1>
+    <p class="lede">Nine offline probes: Python, package, Kaggle token and credentials, FFmpeg, yt-dlp, Scrapling, disk and git.</p>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>Checks</h2>
+    <div class="actions">
+      <button class="btn" hx-post="/doctor/run" hx-target="#doctor-table" hx-swap="innerHTML">Re-run</button>
+      <button class="btn btn-ghost" hx-post="/doctor/run?online=true" hx-target="#doctor-table" hx-swap="innerHTML">Online check</button>
+    </div>
+  </div>
+  <div id="doctor-table">
+    {% include "_doctor_table.html" %}
+  </div>
+</section>
+{% endblock %}

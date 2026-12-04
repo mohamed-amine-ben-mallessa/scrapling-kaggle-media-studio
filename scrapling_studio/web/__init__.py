@@ -1,0 +1,1 @@
+"""Local FastAPI + HTMX dashboard for generated pipeline artefacts."""

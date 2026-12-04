@@ -53,13 +53,18 @@ dependencies = [
 
 [project.optional-dependencies]
 media = ["imageio-ffmpeg>=0.5.1", "yt-dlp>=2024.8.6"]
-dev = ["pytest>=8.0", "ruff>=0.5", "build>=1.2"]
+web = ["fastapi>=0.115", "uvicorn[standard]>=0.30", "jinja2>=3.1"]
+dev = ["pytest>=8.0", "ruff>=0.5", "build>=1.2", "httpx>=0.27"]
 all = [
   "imageio-ffmpeg>=0.5.1",
   "yt-dlp>=2024.8.6",
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "jinja2>=3.1",
   "pytest>=8.0",
   "ruff>=0.5",
   "build>=1.2",
+  "httpx>=0.27",
 ]
 
 [project.scripts]
@@ -74,6 +79,7 @@ Changelog = "https://github.com/mohamed-amine-ben-mallessa/scrapling-kaggle-medi
 [tool.setuptools]
 packages = [
   "scrapling_studio",
+  "scrapling_studio.web",
   "scrapling_studio.modules",
   "scrapling_studio.modules.instagrapling",
   "scrapling_studio.modules.reelforensics",
@@ -90,6 +96,9 @@ packages = [
 "scrapling_studio.modules.mangatrendscrapling" = "MangaTrendScrapling"
 "scrapling_studio.modules.shinobiscrapling" = "ShinobiScrapling"
 "scrapling_studio.modules.tests" = "tests"
+
+[tool.setuptools.package-data]
+"scrapling_studio.web" = ["templates/*.html", "static/*"]
 
 [tool.ruff]
 line-length = 120

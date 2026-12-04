@@ -32,7 +32,7 @@ jobs:
           python -m pip install --upgrade pip
           # Core runtime used by the validation suite (no browser download needed)
           pip install "scrapling[fetchers]>=0.2.99"
-          pip install numpy pillow matplotlib opencv-python-headless arabic-reshaper python-bidi pytest
+          pip install numpy pillow matplotlib opencv-python-headless arabic-reshaper python-bidi pytest fastapi uvicorn jinja2 httpx
 
       - name: Strict compilation (-W error)
         run: python -W error -m compileall -q Instagrapling ReelForensics OmniTrendScrapling MangaTrendScrapling ShinobiScrapling tests

@@ -1,0 +1,7 @@
+<div class="action-result {% if result.ok %}action-ok{% else %}action-fail{% endif %}">
+  <div class="action-head">
+    <strong>{{ title }}</strong>
+    <span class="muted">exit {{ result.code }}</span>
+  </div>
+  <pre>{{ result.output }}</pre>
+</div>
