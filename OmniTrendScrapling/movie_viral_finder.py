@@ -17,6 +17,7 @@ import argparse
 import csv
 import json
 import re
+import sys
 import time
 import urllib.parse
 from dataclasses import asdict, dataclass
@@ -24,6 +25,17 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from scrapling.fetchers import FetcherSession
+
+try:  # installed package / repo-root import
+    from scrapling_studio.http import RateLimiter, fetch_with_retry
+    from scrapling_studio.logging_utils import get_logger
+except ModuleNotFoundError:  # flat-script execution: python OmniTrendScrapling/movie_viral_finder.py
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from scrapling_studio.http import RateLimiter, fetch_with_retry
+    from scrapling_studio.logging_utils import get_logger
+
+_LOG = get_logger("omnitrend.movie_viral_finder")
+_LIMITER = RateLimiter(min_interval=1.0)
 
 BOT_UA = "TelegramBot (like TwitterBot)"
 YT_COOKIES = {"CONSENT": "YES+cb.20230531-07-p0.en+FX+999"}
@@ -94,8 +106,15 @@ class MovieViralFinder:
 
     def discover_trending_movies_imdb(self, s_bot: Any, limit: int = 12) -> List[Dict[str, Any]]:
         """Récupère en direct les films les plus recherchés du moment (IMDb Moviemeter)."""
-        resp = s_bot.get("https://www.imdb.com/chart/moviemeter/")
+        resp = fetch_with_retry(
+            s_bot,
+            "https://www.imdb.com/chart/moviemeter/",
+            timeout=25,
+            limiter=_LIMITER,
+            logger=_LOG,
+        )
         if resp.status != 200:
+            _LOG.debug("IMDb moviemeter returned HTTP %s", resp.status)
             return []
         nd_txt = resp.css("script#__NEXT_DATA__::text").get()
         if not nd_txt:
@@ -134,8 +153,15 @@ class MovieViralFinder:
             return None
         first_ch = re.sub(r"[^a-z0-9]", "", q.lower())[:1] or "a"
         slug = urllib.parse.quote(q.lower())
-        r = s_web.get(f"https://v3.sg.media-imdb.com/suggestion/{first_ch}/{slug}.json")
+        r = fetch_with_retry(
+            s_web,
+            f"https://v3.sg.media-imdb.com/suggestion/{first_ch}/{slug}.json",
+            timeout=20,
+            limiter=_LIMITER,
+            logger=_LOG,
+        )
         if r.status != 200:
+            _LOG.debug("IMDb suggestion API returned HTTP %s for %r", r.status, query_title)
             return None
         for item in r.json().get("d", []):
             tid = str(item.get("id") or "")
@@ -155,8 +181,9 @@ class MovieViralFinder:
     ) -> List[MovieViralScene]:
         """Extrait les extraits officiels & bandes-annonces IMDb avec URLs directes 1080p/720p MP4 & HLS."""
         url = f"https://www.imdb.com/title/{imdb_id}/videogallery/?contentTypes=clip,trailer"
-        r = s_bot.get(url)
+        r = fetch_with_retry(s_bot, url, timeout=25, limiter=_LIMITER, logger=_LOG)
         if r.status != 200:
+            _LOG.debug("IMDb videogallery %s returned HTTP %s", imdb_id, r.status)
             return []
         nd_txt = r.css("script#__NEXT_DATA__::text").get()
         if not nd_txt:
@@ -198,9 +225,16 @@ class MovieViralFinder:
         for vid, ct, dur, nm, prio in ranked_vids:
             if len(results) >= max_streams:
                 break
-            rv = s_bot.get(f"https://www.imdb.com/video/{vid}/")
+            rv = fetch_with_retry(
+                s_bot,
+                f"https://www.imdb.com/video/{vid}/",
+                timeout=25,
+                limiter=_LIMITER,
+                logger=_LOG,
+            )
             time.sleep(self.pause_s)
             if rv.status != 200:
+                _LOG.debug("IMDb video %s returned HTTP %s", vid, rv.status)
                 continue
             vt = rv.css("script#__NEXT_DATA__::text").get()
             if not vt:
@@ -260,6 +294,7 @@ class MovieViralFinder:
         """
         q = urllib.parse.quote(f"{movie_title} {year} scene clip")
         r = s_web.get(f"https://www.youtube.com/results?search_query={q}&hl=en&gl=US", cookies=YT_COOKIES)
+        _LOG.debug("YouTube search %r -> HTTP %s", f"{movie_title} {year}", getattr(r, "status", "?"))
         if r.status != 200:
             return []
         raw = r.body.decode("utf-8", errors="replace")

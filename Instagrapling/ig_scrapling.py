@@ -13,6 +13,7 @@ import html
 import json
 import os
 import re
+import sys
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -22,6 +23,18 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from scrapling.fetchers import FetcherSession, StealthySession
+
+try:  # installed package / repo-root import
+    from scrapling_studio.http import RateLimiter, fetch_with_retry
+    from scrapling_studio.logging_utils import get_logger
+except ModuleNotFoundError:  # flat-script execution: python Instagrapling/ig_scrapling.py
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from scrapling_studio.http import RateLimiter, fetch_with_retry
+    from scrapling_studio.logging_utils import get_logger
+
+# Instagram tolère mal les rafales anonymes : minimum 2 s entre deux requêtes par hôte.
+_IG_LIMITER = RateLimiter(min_interval=2.0)
+_LOG = get_logger("instagrapling.ig_scrapling")
 
 BOT_UA = "TelegramBot (like TwitterBot)"
 CF_PROFILE_DIR = "/tmp/scrapling_cf_profile"
@@ -216,17 +229,26 @@ class InstagramScraplingClient:
         og_title: Optional[str] = None
         if fetch_og:
             try:
-                main_page = bot_sess.get(canonical_url)
+                main_page = fetch_with_retry(
+                    bot_sess,
+                    canonical_url,
+                    timeout=30,
+                    limiter=_IG_LIMITER,
+                    logger=_LOG,
+                )
                 if main_page.status == 200:
                     og_title = main_page.css('meta[property="og:title"]::attr(content)').get()
-            except Exception:
-                pass
+            except Exception as exc:
+                _LOG.debug("og:title lookup failed for %s: %s", shortcode, exc)
 
         embed_url = f"https://www.instagram.com/reel/{shortcode}/embed/captioned/"
-        embed_resp = bot_sess.get(embed_url)
-        if embed_resp.status in (429, 500, 502, 503, 504):
-            time.sleep(2.0)
-            embed_resp = bot_sess.get(embed_url)
+        embed_resp = fetch_with_retry(
+            bot_sess,
+            embed_url,
+            timeout=30,
+            limiter=_IG_LIMITER,
+            logger=_LOG,
+        )
 
         item = VideoItem(shortcode=shortcode, url=canonical_url, title=og_title)
 
@@ -326,13 +348,14 @@ class InstagramScraplingClient:
                 saved_paths.append(out_path)
                 continue
 
-            resp = cdn_sess.get(
+            resp = fetch_with_retry(
+                cdn_sess,
                 v_url,
                 headers={"Referer": "https://www.instagram.com/"},
+                timeout=60,
+                limiter=_IG_LIMITER,
+                logger=_LOG,
             )
-            if resp.status in (429, 500, 502, 503, 504):
-                time.sleep(1.5)
-                resp = cdn_sess.get(v_url, headers={"Referer": "https://www.instagram.com/"})
             if resp.status != 200:
                 raise RuntimeError(f"Échec HTTP {resp.status} lors du téléchargement CDN de {item.shortcode}")
 
@@ -350,7 +373,13 @@ class InstagramScraplingClient:
     def fetch_profile_summary(self, username: str) -> Dict[str, Any]:
         """Récupère les métadonnées publiques de base du créateur via l'embed de profil Instagram."""
         bot_sess = self._get_bot_session()
-        resp = bot_sess.get(f"https://www.instagram.com/{username}/embed/")
+        resp = fetch_with_retry(
+            bot_sess,
+            f"https://www.instagram.com/{username}/embed/",
+            timeout=30,
+            limiter=_IG_LIMITER,
+            logger=_LOG,
+        )
         summary: Dict[str, Any] = {
             "username": username,
             "full_name": None,
@@ -625,7 +654,13 @@ class InstagramScraplingClient:
             if cand in seen_codes:
                 continue
             try:
-                r_check = bot_sess.get(f"https://www.instagram.com/p/{cand}/embed/captioned/")
+                r_check = fetch_with_retry(
+                    bot_sess,
+                    f"https://www.instagram.com/p/{cand}/embed/captioned/",
+                    timeout=30,
+                    limiter=_IG_LIMITER,
+                    logger=_LOG,
+                )
                 if r_check.status == 200:
                     ctx_c = _decode_context_json(r_check.body.decode("utf-8", errors="ignore")) or {}
                     m_c = ctx_c.get("gql_data", {}).get("shortcode_media") or {}
@@ -713,6 +748,13 @@ class InstagramScraplingClient:
         summary["videos"] = videos_list
         summary["total_videos_found"] = len(videos_list)
         summary["api_pages_fetched"] = payload.get("pagesFetched", 0)
+        _LOG.debug(
+            "profile %s: %d video(s), %s api page(s), gql=%s",
+            username,
+            len(videos_list),
+            summary["api_pages_fetched"],
+            bool(self.sessionid),
+        )
         return summary
 
 

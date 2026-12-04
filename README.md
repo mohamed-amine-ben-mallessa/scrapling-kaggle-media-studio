@@ -383,18 +383,20 @@ The repository ships an automated validation suite ([`tests/verify_suite.py`](./
 6. **Unified CLI resolution**: all `scrapling-studio` commands map to existing scripts.
 7. **Git security & hygiene audit**: guaranteed absence of any `.mp4`/`.mkv`/`.zip` file, `.env` protection in `.gitignore`, and anti-leak scan for `KGAT_` tokens.
 
+On top of this smoke suite, `pytest tests` runs **42 unit tests** covering the shared Kaggle layer, HTTP retry/rate-limit logic, structured logging and the `doctor` probes — all offline, in under 10 seconds.
+
 ### Actual test suite output
 
 ```text
 $ python3 tests/verify_suite.py
 === OPEN-SOURCE VALIDATION SUITE: SCRAPLING × KAGGLE MEDIA STUDIO ===
-[PASS] 1/7 Strict Python compilation (-W error) ........... 36 files validated
+[PASS] 1/7 Strict Python compilation (-W error) ........... 43 files validated
 [PASS] 2/7 Instagrapling parsers (Reels, Posts, @Handles) .. OK
 [PASS] 3/7 ReelForensics V2 pipeline (UHD 3080x2940 + HTML) .. OK
 [PASS] 4/7 PDF export of forensic boards ................... 2 PDF pages OK
 [PASS] 5/7 Local clipper + TikTok / X connectors ........... OK
 [PASS] 6/7 Unified 'scrapling-studio' CLI .................. 17 commands resolved
-[PASS] 7/7 Git security audit (0 MP4, 0 secret, 21 assets) . OK
+[PASS] 7/7 Git security audit (0 MP4, 0 secret, 23 assets) . OK
 === ALL TESTS PASSED IN 1.79s ===
 ```
 
@@ -476,7 +478,7 @@ Every module is also exposed through a single console script, so you no longer n
 
 ```bash
 pip install -e .            # or: uv sync
-scrapling-studio list       # 17 commands
+scrapling-studio list       # 17 pipeline commands + doctor
 scrapling-studio verify     # full test suite + security audit
 ```
 
@@ -487,6 +489,7 @@ scrapling-studio verify     # full test suite + security audit
 | OmniTrend | `omnitrend-scan`, `omnitrend-kaggle`, `omnitrend-local`, `tiktok`, `x` | Discovery, Kaggle cutting, local cutting, TikTok/X metadata |
 | MangaTrend | `mangatrend-scan`, `mangatrend-kaggle` | Trending manga radar and sakuga climax cutting |
 | Shinobi | `shinobi-rank`, `shinobi-kaggle`, `shinobi-publish` | 1,013-episode ranking, cloud cutting, dataset publication |
+| Diagnostics | `doctor` | Environment, credentials and tooling health check |
 
 Example:
 
@@ -496,6 +499,19 @@ scrapling-studio forensics-pdf -i ReelForensics/output_v2 -o report.pdf
 ```
 
 The dispatcher never duplicates logic: it locates the module folder (repository checkout **or** installed wheel) and executes the original script with its full CLI.
+
+### Doctor
+
+`scrapling-studio doctor` audits the current machine in one pass and prints an aligned `[OK]` / `[WARN]` / `[FAIL]` report with a hint for every problem. It never touches the network unless asked, and never prints credential values (the Kaggle token is shown as a short prefix and its length only).
+
+```bash
+scrapling-studio doctor            # offline: Python, package, token presence, FFmpeg, yt-dlp, Scrapling, disk, git
+scrapling-studio doctor --online   # also authenticates against Kaggle (8 s timeout)
+scrapling-studio doctor --json     # machine-readable output for CI
+scrapling-studio doctor --strict   # warnings become failures (exit code 1)
+```
+
+Exit code is `0` when no check fails and `1` otherwise (`--strict` also fails on warnings).
 
 ### Local FFmpeg fallback (no Kaggle account)
 

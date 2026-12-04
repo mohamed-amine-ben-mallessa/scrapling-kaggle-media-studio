@@ -32,13 +32,16 @@ jobs:
           python -m pip install --upgrade pip
           # Core runtime used by the validation suite (no browser download needed)
           pip install "scrapling[fetchers]>=0.2.99"
-          pip install numpy pillow matplotlib opencv-python-headless arabic-reshaper python-bidi
+          pip install numpy pillow matplotlib opencv-python-headless arabic-reshaper python-bidi pytest
 
       - name: Strict compilation (-W error)
         run: python -W error -m compileall -q Instagrapling ReelForensics OmniTrendScrapling MangaTrendScrapling ShinobiScrapling tests
 
       - name: Run validation suite
         run: python tests/verify_suite.py
+
+      - name: Run unit tests
+        run: python -m pytest tests -q
 
       - name: Secret scan (no KGAT_ token committed)
         shell: bash

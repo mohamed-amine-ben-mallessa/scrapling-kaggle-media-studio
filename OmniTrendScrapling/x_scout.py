@@ -30,6 +30,17 @@ from typing import Any, Dict, List, Optional
 
 from scrapling.fetchers import FetcherSession
 
+try:  # installed package / repo-root import
+    from scrapling_studio.http import RateLimiter, fetch_with_retry
+    from scrapling_studio.logging_utils import get_logger
+except ModuleNotFoundError:  # flat-script execution: python OmniTrendScrapling/x_scout.py
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from scrapling_studio.http import RateLimiter, fetch_with_retry
+    from scrapling_studio.logging_utils import get_logger
+
+_LOG = get_logger("omnitrend.x_scout")
+_LIMITER = RateLimiter(min_interval=1.0)
+
 PROJECT_ROOT = Path(__file__).resolve().parent
 DATA_DIR = PROJECT_ROOT / "data"
 SYNDICATION = "https://cdn.syndication.twimg.com/tweet-result?id={tid}&lang=en&token=a"
@@ -68,8 +79,15 @@ def media_urls(payload: Dict[str, Any]) -> List[str]:
 def fetch_post(post_id: str, session: FetcherSession) -> Dict[str, Any]:
     record: Dict[str, Any] = {"platform": "x", "post_id": post_id, "url": f"https://x.com/i/status/{post_id}"}
     try:
-        resp = session.get(SYNDICATION.format(tid=post_id), timeout=45)
+        resp = fetch_with_retry(
+            session,
+            SYNDICATION.format(tid=post_id),
+            timeout=45,
+            limiter=_LIMITER,
+            logger=_LOG,
+        )
         if resp.status != 200:
+            _LOG.debug("post %s returned HTTP %s", post_id, resp.status)
             record["error"] = f"HTTP {resp.status}"
             return record
         payload = json.loads(resp.body.decode("utf-8", errors="ignore"))
@@ -145,13 +163,16 @@ def main() -> None:
             records.append(record)
             if record.get("error"):
                 print(f"    [!] {record['error']}")
+                _LOG.debug("post %s failed: %s", post_id, record["error"])
             else:
                 print(f"    @{record.get('screen_name')} :: {(record.get('text') or '')[:70]!r}")
+                _LOG.debug("post %s ok (author=%s)", post_id, record.get("screen_name"))
             if args.delay and index < len(ids):
                 time.sleep(args.delay)
 
     json_path, csv_path = write_catalog(records, args.out)
     ok = sum(1 for r in records if not r.get("error"))
+    _LOG.debug("catalog written: %d/%d ok -> %s", ok, len(records), json_path)
     print(f"[+] {ok}/{len(records)} record(s) -> {json_path} + {csv_path}")
     if ok == 0:
         sys.exit(1)

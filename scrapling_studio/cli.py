@@ -45,6 +45,11 @@ COMMANDS: Dict[str, Tuple[str, str, str]] = {
     "verify": ("tests", "verify_suite.py", "Run the full validation suite + security audit"),
 }
 
+# Commands handled in-process (no module script to resolve), alias -> one-line help.
+DIRECT_COMMANDS: Dict[str, str] = {
+    "doctor": "Check environment, credentials and tooling",
+}
+
 ENV_ALIASES = {
     "instagram": "instagram-index",
     "forensics": "forensics-kaggle",
@@ -88,6 +93,10 @@ def print_help(stream=sys.stdout) -> None:
     for name in sorted(COMMANDS):
         _, _, summary = COMMANDS[name]
         print(f"  {name.ljust(width)}  {summary}", file=stream)
+    direct_width = max(len(name) for name in DIRECT_COMMANDS)
+    print("\nDiagnostics:", file=stream)
+    for name in sorted(DIRECT_COMMANDS):
+        print(f"  {name.ljust(direct_width)}  {DIRECT_COMMANDS[name]}", file=stream)
     print("\nAliases: " + ", ".join(f"{k} -> {v}" for k, v in sorted(ENV_ALIASES.items())), file=stream)
     print("\nRun 'scrapling-studio <command> --help' for the original CLI help.", file=stream)
 
@@ -103,6 +112,11 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     command = args.pop(0)
     command = ENV_ALIASES.get(command, command)
+    if command in DIRECT_COMMANDS:
+        from scrapling_studio.doctor import main as doctor_main
+
+        return doctor_main(args)
+
     entry = COMMANDS.get(command)
     if entry is None:
         print(f"[!] Unknown command: {command}\n", file=sys.stderr)

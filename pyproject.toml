@@ -101,4 +101,4 @@ ignore = ["E501"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-python_files = ["verify_suite.py", "test_*.py"]
+python_files = ["test_*.py"]

@@ -333,18 +333,20 @@ Le dépôt intègre une suite de validation automatisée ([`tests/verify_suite.p
 6. **La résolution de la CLI unifiée** `scrapling-studio` (17 commandes).
 7. **L'audit de sécurité et d'hygiène Git** : zéro `.mp4`/`.mkv`/`.zip`, `.env` protégé, zéro fuite de token `KGAT_`.
 
+En complément, `pytest tests` exécute **42 tests unitaires** sur la couche Kaggle partagée, la logique de retry/rate-limit, le logging structuré et les sondes `doctor` — entièrement hors-ligne, en moins de 10 secondes.
+
 ### Sortie réelle de la suite de tests
 
 ```text
 $ python3 tests/verify_suite.py
 === SUITE DE VALIDATION OPEN-SOURCE : SCRAPLING × KAGGLE MEDIA STUDIO ===
-[PASS] 1/7 Compilation Python stricte (-W error) ........... 36 fichiers validés
+[PASS] 1/7 Compilation Python stricte (-W error) ........... 43 fichiers validés
 [PASS] 2/7 Parseurs Instagrapling (Reels, Posts, @Handles) .. OK
 [PASS] 3/7 Pipeline ReelForensics V2 (UHD 3080x2940 + HTML) .. OK
 [PASS] 4/7 Export PDF des planches forensiques ............. 2 pages PDF OK
 [PASS] 5/7 Clipper local + connecteurs TikTok / X .......... OK
 [PASS] 6/7 CLI unifiée 'scrapling-studio' .................. 17 commandes résolues
-[PASS] 7/7 Audit Sécurité Git (0 MP4, 0 Secret, 21 Assets) . OK
+[PASS] 7/7 Audit Sécurité Git (0 MP4, 0 Secret, 23 Assets) . OK
 === TOUS LES TESTS SONT PASSÉS EN 1.79s ===
 ```
 
@@ -416,7 +418,7 @@ python3 ShinobiScrapling/kaggle_shinobi_cli.py status -w
 
 ```bash
 pip install -e .            # ou : uv sync
-scrapling-studio list       # 17 commandes
+scrapling-studio list       # 17 commandes pipeline + doctor
 scrapling-studio verify     # suite de tests + audit sécurité
 ```
 
@@ -427,6 +429,20 @@ scrapling-studio verify     # suite de tests + audit sécurité
 | OmniTrend | `omnitrend-scan`, `omnitrend-kaggle`, `omnitrend-local`, `tiktok`, `x` | Découverte, découpe Kaggle/locale, TikTok et X |
 | MangaTrend | `mangatrend-scan`, `mangatrend-kaggle` | Radar mangas et découpe sakuga |
 | Shinobi | `shinobi-rank`, `shinobi-kaggle`, `shinobi-publish` | Classement, découpe cloud, publication dataset |
+| Diagnostic | `doctor` | Vérification de l'environnement, des identifiants et de l'outillage |
+
+### Docteur (`doctor`)
+
+`scrapling-studio doctor` audite la machine en une passe et affiche un rapport aligné `[OK]` / `[WARN]` / `[FAIL]` avec une piste de correction pour chaque anomalie. Aucun accès réseau par défaut, et aucune valeur secrète n'est affichée (le token Kaggle se limite à un préfixe court et à sa longueur).
+
+```bash
+scrapling-studio doctor            # hors-ligne : Python, paquet, présence du token, FFmpeg, yt-dlp, Scrapling, disque, git
+scrapling-studio doctor --online   # authentifie aussi le compte Kaggle (timeout de 8 s)
+scrapling-studio doctor --json     # sortie JSON exploitable en CI
+scrapling-studio doctor --strict   # les avertissements deviennent bloquants (code de sortie 1)
+```
+
+Le code de sortie vaut `0` si aucun contrôle n'échoue, `1` sinon (`--strict` échoue aussi sur les avertissements).
 
 ### Découpe locale sans compte Kaggle
 

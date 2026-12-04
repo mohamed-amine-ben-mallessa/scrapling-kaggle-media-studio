@@ -11,13 +11,31 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import shutil
-import subprocess
 import sys
 import time
 from pathlib import Path
 from typing import Any, Dict, List
+
+try:  # pragma: no cover - import bootstrap when executed as a script
+    from scrapling_studio.kaggle import (
+        download_kernel_output,
+        ensure_dataset,
+        get_kaggle_username,
+        push_kernel,
+        require_token_env,
+        wait_for_kernel,
+    )
+except ModuleNotFoundError:  # executed from the module folder
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from scrapling_studio.kaggle import (
+        download_kernel_output,
+        ensure_dataset,
+        get_kaggle_username,
+        push_kernel,
+        require_token_env,
+        wait_for_kernel,
+    )
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 DS_ENGINE_DIR = PROJECT_ROOT / "kaggle" / "dataset_engine"
@@ -25,77 +43,26 @@ KERNEL_DIR = PROJECT_ROOT / "kaggle" / "kernel"
 
 DEFAULT_SOURCE_KERNELS: List[str] = []
 
-
-def _load_dotenv_into(env: Dict[str, str]) -> None:
-    for candidate in (Path("/home/user/.env"), PROJECT_ROOT / ".env", PROJECT_ROOT.parent / ".env"):
-        if candidate.is_file():
-            for line in candidate.read_text(encoding="utf-8").splitlines():
-                ln = line.strip()
-                if not ln or ln.startswith("#") or "=" not in ln:
-                    continue
-                k, v = ln.split("=", 1)
-                k = k.strip()
-                v = v.strip().strip("'").strip('"')
-                if k and k not in env:
-                    env[k] = v
-
-
-def require_token_env() -> Dict[str, str]:
-    env = os.environ.copy()
-    if not env.get("KAGGLE_API_TOKEN", "").strip():
-        _load_dotenv_into(env)
-    token = env.get("KAGGLE_API_TOKEN", "").strip()
-    if not token:
-        sys.exit("[!] Variable KAGGLE_API_TOKEN absente (ni dans l'environnement ni dans .env).")
-    os.environ["KAGGLE_API_TOKEN"] = token
-    return env
-
-
-def get_kaggle_username(env: Dict[str, str]) -> str:
-    if env.get("KAGGLE_USERNAME", "").strip():
-        return env["KAGGLE_USERNAME"].strip()
-    from kaggle.api.kaggle_api_extended import KaggleApi
-
-    os.environ["KAGGLE_API_TOKEN"] = env["KAGGLE_API_TOKEN"]
-    api = KaggleApi()
-    api.authenticate()
-    user = str(api.config_values.get("username") or "").strip()
-    if not user:
-        raise RuntimeError("Impossible de résoudre le nom d'utilisateur Kaggle (définissez KAGGLE_USERNAME dans .env).")
-    return user
-
-
-def run_kaggle_cmd(args: List[str], env: Dict[str, str]) -> str:
-    proc = subprocess.run(["kaggle", *args], env=env, text=True, capture_output=True)
-    out = (proc.stdout or "") + ("\n" + proc.stderr if proc.stderr else "")
-    if proc.returncode != 0:
-        raise RuntimeError(f"Échec 'kaggle {' '.join(args)}' :\n{out}")
-    return out.strip()
+TOKEN_MISSING_MESSAGE = "[!] Variable KAGGLE_API_TOKEN absente (ni dans l'environnement ni dans .env)."
+USERNAME_MISSING_MESSAGE = (
+    "Impossible de résoudre le nom d'utilisateur Kaggle (définissez KAGGLE_USERNAME dans .env)."
+)
 
 
 def stage_and_push_engine(env: Dict[str, str], username: str) -> str:
-    from kaggle.api.kaggle_api_extended import KaggleApi
-
     shutil.rmtree(DS_ENGINE_DIR, ignore_errors=True)
     DS_ENGINE_DIR.mkdir(parents=True, exist_ok=True)
     for fname in ["forensic_analyzer.py", "board_renderer.py", "html_frame_inspector.py"]:
         shutil.copy2(PROJECT_ROOT / fname, DS_ENGINE_DIR / fname)
 
-    slug = "reelforensics-engine"
-    ref = f"{username}/{slug}"
-    meta = {"title": "ReelForensics DNA Engine", "id": ref, "licenses": [{"name": "MIT"}]}
-    (DS_ENGINE_DIR / "dataset-metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
-
-    api = KaggleApi()
-    api.authenticate()
-    existing = [getattr(d, "ref", "") for d in api.dataset_list(user=username, search=slug)]
-    if ref in existing:
-        print(f"[*] Mise à jour du Dataset privé '{ref}'...")
-        out = run_kaggle_cmd(["datasets", "version", "-p", str(DS_ENGINE_DIR), "-m", "Update ReelForensics V2 engine", "--dir-mode", "zip"], env)
-    else:
-        print(f"[*] Création du Dataset privé '{ref}'...")
-        out = run_kaggle_cmd(["datasets", "create", "-p", str(DS_ENGINE_DIR), "--dir-mode", "zip"], env)
-    print(f"    {out}")
+    ref = ensure_dataset(
+        env,
+        username,
+        "reelforensics-engine",
+        "ReelForensics DNA Engine",
+        DS_ENGINE_DIR,
+        version_message="Update ReelForensics V2 engine",
+    )
     shutil.rmtree(DS_ENGINE_DIR, ignore_errors=True)
     return ref
 
@@ -352,8 +319,8 @@ print(f"\\n[+] SUCCÈS TOTAL : {len(all_clean)} Planches UHD V2 + {studio_html.n
 
 
 def cmd_deploy(args: argparse.Namespace) -> None:
-    env = require_token_env()
-    username = get_kaggle_username(env)
+    env = require_token_env(TOKEN_MISSING_MESSAGE)
+    username = get_kaggle_username(env, missing_message=USERNAME_MISSING_MESSAGE)
     print(f"[+] Authentifié sur Kaggle : @{username}")
 
     ref_engine = f"{username}/reelforensics-engine"
@@ -401,34 +368,35 @@ def cmd_deploy(args: argparse.Namespace) -> None:
     (KERNEL_DIR / "reelforensics_studio.ipynb").write_text(json.dumps(nb, indent=2, ensure_ascii=False), encoding="utf-8")
 
     print(f"[*] Déploiement et lancement du Notebook PRIVÉ '{kernel_ref}' (GPU={'ON' if not args.cpu_only else 'OFF'})...")
-    out = run_kaggle_cmd(["kernels", "push", "-p", str(KERNEL_DIR)], env)
+    out = push_kernel(env, KERNEL_DIR)
     print(f"    {out}")
 
 
 def cmd_status(args: argparse.Namespace) -> None:
-    env = require_token_env()
-    username = get_kaggle_username(env)
+    env = require_token_env(TOKEN_MISSING_MESSAGE)
+    username = get_kaggle_username(env, missing_message=USERNAME_MISSING_MESSAGE)
     kernel_ref = args.kernel or f"{username}/reelforensics-dna-studio"
-    while True:
-        out = run_kaggle_cmd(["kernels", "status", kernel_ref], env)
-        print(f"[{time.strftime('%H:%M:%S')}] {out}", flush=True)
-        if not args.watch or any(w in out.lower() for w in ("complete", "error", "cancel")):
-            break
-        time.sleep(args.interval)
+    wait_for_kernel(
+        kernel_ref,
+        env,
+        watch=args.watch,
+        interval=args.interval,
+        log=lambda line: print(line, flush=True),
+    )
 
 
 def cmd_reports(args: argparse.Namespace) -> None:
-    env = require_token_env()
-    username = get_kaggle_username(env)
+    env = require_token_env(TOKEN_MISSING_MESSAGE)
+    username = get_kaggle_username(env, missing_message=USERNAME_MISSING_MESSAGE)
     kernel_ref = args.kernel or f"{username}/reelforensics-dna-studio"
-    args.output_dir.mkdir(parents=True, exist_ok=True)
-    from kaggle.api.kaggle_api_extended import KaggleApi
-
-    api = KaggleApi()
-    api.authenticate()
-    api.kernels_output(kernel_ref, path=str(args.output_dir), file_pattern=r".*\.(png|html|json)$", force=True, quiet=False)
-    for heavy in list(args.output_dir.rglob("*.mp4")) + list(args.output_dir.rglob("*.zip")):
-        heavy.unlink(missing_ok=True)
+    download_kernel_output(
+        kernel_ref,
+        env,
+        args.output_dir,
+        r".*\.(png|html|json)$",
+        force=True,
+        remove_heavy=True,
+    )
     print(f"[+] Planches UHD PNG, Studio HTML V2 & Rapports ADN JSON téléchargés dans {args.output_dir.resolve()} (0 .mp4 en local).")
 
     if args.pdf:

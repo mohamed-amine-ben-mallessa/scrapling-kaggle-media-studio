@@ -33,6 +33,17 @@ from urllib.parse import quote
 
 from scrapling.fetchers import FetcherSession
 
+try:  # installed package / repo-root import
+    from scrapling_studio.http import RateLimiter, fetch_with_retry
+    from scrapling_studio.logging_utils import get_logger
+except ModuleNotFoundError:  # flat-script execution: python OmniTrendScrapling/tiktok_scout.py
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from scrapling_studio.http import RateLimiter, fetch_with_retry
+    from scrapling_studio.logging_utils import get_logger
+
+_LOG = get_logger("omnitrend.tiktok_scout")
+_LIMITER = RateLimiter(min_interval=1.0)
+
 PROJECT_ROOT = Path(__file__).resolve().parent
 DATA_DIR = PROJECT_ROOT / "data"
 OEMBED = "https://www.tiktok.com/oembed?url={url}"
@@ -68,7 +79,13 @@ def fetch_video(url: str, session: FetcherSession) -> Dict[str, Any]:
         "url": url,
     }
     try:
-        resp = session.get(OEMBED.format(url=quote(url, safe="")), timeout=45)
+        resp = fetch_with_retry(
+            session,
+            OEMBED.format(url=quote(url, safe="")),
+            timeout=45,
+            limiter=_LIMITER,
+            logger=_LOG,
+        )
         if resp.status == 200:
             payload = json.loads(resp.body.decode("utf-8", errors="ignore"))
             record.update(
@@ -85,7 +102,7 @@ def fetch_video(url: str, session: FetcherSession) -> Dict[str, Any]:
         record["oembed_error"] = str(exc)
 
     try:
-        page = session.get(url, timeout=60)
+        page = fetch_with_retry(session, url, timeout=60, limiter=_LIMITER, logger=_LOG)
         if page.status == 200:
             html = page.body.decode("utf-8", errors="ignore")
             stats = STATS_RE.search(html)
@@ -112,8 +129,9 @@ def discover_handle(handle: str, limit: int, session: FetcherSession) -> List[st
     url = f"https://www.tiktok.com/@{handle.lstrip('@')}"
     urls: List[str] = []
     try:
-        resp = session.get(url, timeout=60)
+        resp = fetch_with_retry(session, url, timeout=60, limiter=_LIMITER, logger=_LOG)
         if resp.status != 200:
+            _LOG.debug("handle %s page returned HTTP %s", handle, resp.status)
             return urls
         html = resp.body.decode("utf-8", errors="ignore")
         for match in re.finditer(r'"id":"(\d{15,25})"', html):
@@ -185,10 +203,12 @@ def main() -> None:
             record = fetch_video(url, session)
             records.append(record)
             print(f"    author={record.get('author_name')} title={(record.get('title') or '')[:60]!r}")
+            _LOG.debug("video %s -> author=%s status=%s", url, record.get("author_name"), record.get("oembed_status"))
             if args.delay and index < len(targets):
                 time.sleep(args.delay)
 
     json_path, csv_path = write_catalog(records, args.out)
+    _LOG.debug("catalog written: %d record(s) -> %s", len(records), json_path)
     print(f"[+] {len(records)} record(s) -> {json_path} + {csv_path}")
 
 

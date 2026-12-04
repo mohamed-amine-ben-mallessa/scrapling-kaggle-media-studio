@@ -15,13 +15,31 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import shutil
-import subprocess
 import sys
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+
+try:  # pragma: no cover - import bootstrap when executed as a script
+    from scrapling_studio.kaggle import (
+        download_kernel_output,
+        ensure_dataset,
+        get_kaggle_username,
+        push_kernel,
+        require_token_env,
+        wait_for_kernel,
+    )
+except ModuleNotFoundError:  # executed from the module folder
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from scrapling_studio.kaggle import (
+        download_kernel_output,
+        ensure_dataset,
+        get_kaggle_username,
+        push_kernel,
+        require_token_env,
+        wait_for_kernel,
+    )
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 DATA_SRC_DIR = PROJECT_ROOT / "data"
@@ -29,69 +47,7 @@ DS_DATA_DIR = PROJECT_ROOT / "kaggle" / "dataset_data"
 DS_ENGINE_DIR = PROJECT_ROOT / "kaggle" / "dataset_engine"
 KERNEL_DIR = PROJECT_ROOT / "kaggle" / "kernel"
 
-
-def _load_dotenv_into(env: Dict[str, str]) -> None:
-    for candidate in (Path("/home/user/.env"), PROJECT_ROOT / ".env", PROJECT_ROOT.parent / ".env"):
-        if candidate.is_file():
-            for line in candidate.read_text(encoding="utf-8").splitlines():
-                ln = line.strip()
-                if not ln or ln.startswith("#") or "=" not in ln:
-                    continue
-                k, v = ln.split("=", 1)
-                k, v = k.strip(), v.strip().strip("'").strip('"')
-                if k and k not in env:
-                    env[k] = v
-
-
-def require_token_env() -> Dict[str, str]:
-    env = os.environ.copy()
-    if not env.get("KAGGLE_API_TOKEN", "").strip():
-        _load_dotenv_into(env)
-    tok = env.get("KAGGLE_API_TOKEN", "").strip()
-    if not tok:
-        sys.exit("[!] Variable KAGGLE_API_TOKEN manquante (ni dans l'environnement ni dans .env).")
-    os.environ["KAGGLE_API_TOKEN"] = tok
-    return env
-
-
-def get_kaggle_username(env: Dict[str, str]) -> str:
-    from kaggle.api.kaggle_api_extended import KaggleApi
-
-    os.environ["KAGGLE_API_TOKEN"] = env["KAGGLE_API_TOKEN"]
-    api = KaggleApi()
-    api.authenticate()
-    user = api.config_values.get("username")
-    if not user:
-        sys.exit("[!] Impossible d'identifier l'utilisateur Kaggle.")
-    return str(user)
-
-
-def run_kaggle_cmd(args: List[str], env: Dict[str, str]) -> str:
-    proc = subprocess.run(["kaggle", *args], env=env, text=True, capture_output=True)
-    out = (proc.stdout or "") + ("\n" + proc.stderr if proc.stderr else "")
-    if proc.returncode != 0:
-        raise RuntimeError(f"Échec 'kaggle {' '.join(args)}' :\n{out}")
-    return out.strip()
-
-
-def upsert_dataset(env: Dict[str, str], username: str, slug: str, title: str, folder: Path) -> str:
-    from kaggle.api.kaggle_api_extended import KaggleApi
-
-    ref = f"{username}/{slug}"
-    meta = {"title": title, "id": ref, "licenses": [{"name": "MIT"}]}
-    (folder / "dataset-metadata.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
-
-    api = KaggleApi()
-    api.authenticate()
-    existing = [getattr(d, "ref", "") for d in api.dataset_list(user=username, search=slug)]
-    if ref in existing:
-        print(f"[*] Mise à jour du Dataset privé '{ref}'...")
-        out = run_kaggle_cmd(["datasets", "version", "-p", str(folder), "-m", f"Update {slug}", "--dir-mode", "zip"], env)
-    else:
-        print(f"[*] Création du nouveau Dataset privé '{ref}'...")
-        out = run_kaggle_cmd(["datasets", "create", "-p", str(folder), "--dir-mode", "zip"], env)
-    print(f"    {out}")
-    return ref
+TOKEN_MISSING_MESSAGE = "[!] Variable KAGGLE_API_TOKEN manquante (ni dans l'environnement ni dans .env)."
 
 
 def stage_and_push_datasets(env: Dict[str, str], username: str) -> tuple[str, str]:
@@ -105,12 +61,13 @@ def stage_and_push_datasets(env: Dict[str, str], username: str) -> tuple[str, st
         if f.is_file():
             shutil.copy2(f, DS_DATA_DIR / f.name)
 
-    ref_data = upsert_dataset(
+    ref_data = ensure_dataset(
         env,
         username,
         "mangatrend-hxh-2026-dataset",
         "MangaTrendScrapling — HxH & Top 2026 Mangas",
         DS_DATA_DIR,
+        create_notice=f"[*] Création du nouveau Dataset privé '{username}/mangatrend-hxh-2026-dataset'...",
     )
     # Nettoyage immédiat de la copie locale redondante
     shutil.rmtree(DS_DATA_DIR, ignore_errors=True)
@@ -127,12 +84,13 @@ def stage_and_push_datasets(env: Dict[str, str], username: str) -> tuple[str, st
     ]:
         shutil.copy2(PROJECT_ROOT / fname, DS_ENGINE_DIR / fname)
 
-    ref_engine = upsert_dataset(
+    ref_engine = ensure_dataset(
         env,
         username,
         "mangatrend-engine",
         "MangaTrendScrapling Engine",
         DS_ENGINE_DIR,
+        create_notice=f"[*] Création du nouveau Dataset privé '{username}/mangatrend-engine'...",
     )
     shutil.rmtree(DS_ENGINE_DIR, ignore_errors=True)
     return ref_data, ref_engine
@@ -479,7 +437,7 @@ print(json.dumps({k: v for k, v in master_clip_summary.items() if k != "episodes
 
 
 def cmd_deploy(args: argparse.Namespace) -> None:
-    env = require_token_env()
+    env = require_token_env(TOKEN_MISSING_MESSAGE)
     username = get_kaggle_username(env)
     print(f"[+] Authentifié sur Kaggle : @{username}")
 
@@ -516,34 +474,31 @@ def cmd_deploy(args: argparse.Namespace) -> None:
     (KERNEL_DIR / "mangatrendscrapling.ipynb").write_text(json.dumps(nb, indent=2, ensure_ascii=False), encoding="utf-8")
 
     print(f"[*] Envoi et démarrage du nouveau Notebook privé '{kernel_ref}' sur Kaggle...")
-    out = run_kaggle_cmd(["kernels", "push", "-p", str(KERNEL_DIR)], env)
+    out = push_kernel(env, KERNEL_DIR)
     print(f"    {out}")
     print(f"\n[+] Notebook en cours d'exécution : https://www.kaggle.com/code/{kernel_ref}")
 
 
 def cmd_status(args: argparse.Namespace) -> None:
-    env = require_token_env()
+    env = require_token_env(TOKEN_MISSING_MESSAGE)
     username = get_kaggle_username(env)
     kernel_ref = args.kernel or f"{username}/mangatrendscrapling-hxh-2026-clipper"
-    while True:
-        out = run_kaggle_cmd(["kernels", "status", kernel_ref], env)
-        print(f"[{time.strftime('%H:%M:%S')}] {out}")
-        if not args.watch or any(s in out.lower() for s in ("complete", "error", "cancel")):
-            break
-        time.sleep(args.interval)
+    wait_for_kernel(kernel_ref, env, watch=args.watch, interval=args.interval)
 
 
 def cmd_download(args: argparse.Namespace) -> None:
-    env = require_token_env()
+    env = require_token_env(TOKEN_MISSING_MESSAGE)
     username = get_kaggle_username(env)
     kernel_ref = args.kernel or f"{username}/mangatrendscrapling-hxh-2026-clipper"
-    args.output_dir.mkdir(parents=True, exist_ok=True)
-    from kaggle.api.kaggle_api_extended import KaggleApi
-
-    api = KaggleApi()
-    api.authenticate()
-    files, _ = api.kernels_output(kernel_ref, path=str(args.output_dir), file_pattern=args.pattern, force=True, quiet=False)
-    print(f"[+] {len(files)} fichier(s) téléchargé(s) dans {args.output_dir.resolve()}")
+    count = download_kernel_output(
+        kernel_ref,
+        env,
+        args.output_dir,
+        args.pattern,
+        force=True,
+        remove_heavy=False,
+    )
+    print(f"[+] {count} fichier(s) téléchargé(s) dans {args.output_dir.resolve()}")
 
 
 def main() -> None:
